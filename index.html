@@ -8,13 +8,15 @@
     :root {
       --bg: #070a14;
       --panel: #111626;
+      --panel-2: #171e33;
       --border: #232b42;
       --text: #f3f6ff;
       --muted: #9aa4bf;
       --accent: #b5a1ff;
+      --font-scale: 1;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: calc(16px * var(--font-scale)); }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
@@ -23,86 +25,105 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
-    .stars {
+    .stars-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       background-image:
         radial-gradient(1px 1px at 15% 25%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 70% 15%, #b5a1ff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 15%, var(--accent), transparent),
         radial-gradient(1px 1px at 40% 75%, #fff, transparent),
         radial-gradient(2px 2px at 85% 65%, #89c4ff, transparent),
         radial-gradient(1px 1px at 25% 90%, #fff, transparent);
       background-size: 350px 350px;
       opacity: .55;
+      transition: opacity .3s;
     }
-    .container { width: min(1120px, 100% - 40px); margin: 0 auto; }
+    .container { width: min(1120px, 100% - 32px); margin: 0 auto; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       backdrop-filter: blur(12px);
-      background: #070a14cc;
+      background: #070a14dd;
       border-bottom: 1px solid var(--border);
     }
     nav {
-      min-height: 80px;
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
-    .logo { font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: -.5px; }
     .logo span { color: var(--accent); }
-    .nav-link { color: var(--muted); font-size: 14px; font-weight: 600; transition: .2s; }
-    .nav-link:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: .85rem;
+      font-weight: 600;
+      transition: .2s;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.highlight {
+      background: var(--accent);
+      color: #120b29;
+      border-color: transparent;
+    }
+    .nav-btn.highlight:hover { opacity: .9; color: #120b29; }
 
     .hero {
       display: grid;
       grid-template-columns: 1.15fr .85fr;
       align-items: center;
-      gap: 40px;
-      padding: 80px 0 60px;
+      gap: 32px;
+      padding: 56px 0 40px;
     }
     .eyebrow {
       color: var(--accent);
-      font-size: 11px;
+      font-size: .72rem;
       font-weight: 800;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     h1 {
-      font-size: clamp(38px, 6vw, 66px);
-      line-height: 1.04;
-      letter-spacing: -2.5px;
-      margin: 0 0 20px;
+      font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+      line-height: 1.06;
+      letter-spacing: -1.5px;
+      margin: 0 0 16px;
     }
     h1 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 18px; max-width: 480px; margin: 0 0 32px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin: 0 0 26px; }
     .primary {
       display: inline-block;
       background: var(--accent);
       color: #140d2b;
       font-weight: 700;
-      padding: 15px 28px;
+      padding: 13px 24px;
       border-radius: 100px;
-      transition: transform .2s, box-shadow .2s;
+      border: 0;
+      transition: transform .2s;
     }
-    .primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px #b5a1ff40; }
+    .primary:hover { transform: translateY(-2px); }
 
     .space-art {
       position: relative;
-      min-height: 340px;
+      min-height: 280px;
       display: grid;
       place-items: center;
     }
     .planet {
       position: relative;
-      width: 200px;
-      height: 200px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #f5d8a8, #b58456 60%, #452c1e);
       box-shadow: 0 0 70px #d49f6a40, inset -25px -25px 40px #00000099;
@@ -110,423 +131,794 @@
     .planet::after {
       content: "";
       position: absolute;
-      inset: 58px -68px;
-      border: 22px solid #d9c7ad88;
+      inset: 52px -60px;
+      border: 20px solid #d9c7ad88;
       border-radius: 50%;
       transform: rotate(-7deg);
-      box-shadow: 0 0 0 6px #b8a99424;
-    }
-    .art-caption {
-      position: absolute;
-      bottom: 0;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
     }
 
     .section-top {
       display: flex;
       align-items: end;
       justify-content: space-between;
-      gap: 20px;
-      margin: 30px 0 24px;
+      gap: 16px;
+      margin: 24px 0 20px;
     }
-    h2 { font-size: 30px; letter-spacing: -1px; margin: 0; }
-    .section-top p { color: var(--muted); margin: 5px 0 0; font-size: 14px; }
-    .search-wrap { width: min(360px, 100%); }
+    h2 { font-size: 1.75rem; letter-spacing: -.8px; margin: 0; }
+    .section-top p { color: var(--muted); margin: 4px 0 0; font-size: .88rem; }
+    .search-wrap { width: min(340px, 100%); }
     .search {
       width: 100%;
-      padding: 14px 17px;
+      padding: 12px 16px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--panel);
       color: white;
     }
-    .search::placeholder { color: #8892ad; }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .filter {
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
       border-radius: 100px;
-      padding: 8px 17px;
-      font-size: 13px;
+      padding: 7px 15px;
+      font-size: .82rem;
       transition: .2s;
     }
     .filter:hover { border-color: var(--accent); color: white; }
-    .filter.active { background: var(--accent); color: #17102c; border-color: transparent; }
+    .filter.active { background: var(--accent); color: #17102c; border-color: transparent; font-weight: 700; }
 
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 18px;
       background: linear-gradient(145deg, #151a2b, #0e1322);
-      transition: transform .25s, border-color .25s;
+      transition: transform .2s, border-color .2s;
+      display: flex;
+      flex-direction: column;
     }
-    .card:hover { transform: translateY(-5px); border-color: #b5a1ff70; }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
     .card-art {
-      height: 170px;
+      height: 145px;
       display: grid;
       place-items: center;
-      font-size: 75px;
-      background:
-        radial-gradient(ellipse at 50% 100%, var(--glow), transparent 75%),
-        #0b1020;
+      font-size: 64px;
+      background: radial-gradient(ellipse at 50% 100%, var(--glow), transparent 75%), #0b1020;
       border-bottom: 1px solid var(--border);
     }
-    .card-body { padding: 23px; }
-    .tag { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
-    .card h3 { font-size: 21px; margin: 9px 0; }
-    .card p { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .tag { color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    .card h3 { font-size: 1.25rem; margin: 7px 0; }
+    .card p { color: var(--muted); font-size: .85rem; margin: 0 0 18px; flex: 1; }
     .read {
-      border: 0;
-      padding: 0;
-      background: transparent;
-      color: #d3c8ff;
-      font-size: 13px;
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: .82rem;
       font-weight: 700;
     }
-    .read:hover { color: white; }
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 50px 20px;
-      color: var(--muted);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-    }
+    .read:hover { border-color: var(--accent); color: var(--accent); }
 
-    .note {
-      margin: 70px 0 40px;
-      padding: 36px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #161b30, #0d1221);
+    /* Страница объекта с вкладками */
+    #detail-view { display: none; padding: 30px 0 60px; }
+    .back-btn {
+      background: var(--panel);
       border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .note h2 { font-size: 24px; margin-bottom: 10px; }
-    .note p { color: var(--muted); margin: 0; max-width: 680px; }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .detail-hero {
+      background: linear-gradient(145deg, #151b2e, #0c101d);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .detail-icon {
+      font-size: 84px;
+      width: 130px;
+      height: 130px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, var(--glow, #b5a1ff33), #080c17);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .detail-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: .88rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #140d2b;
+      border-color: transparent;
+    }
+    .tab-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: #0b0f1c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stat-label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-val { font-size: 1.1rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
+    .tab-panel p { color: #d5dcf0; margin: 0 0 14px; font-size: .98rem; }
+    .fact-list { margin: 0; padding-left: 20px; color: #d5dcf0; }
+    .fact-list li { margin-bottom: 10px; }
 
-    footer { border-top: 1px solid var(--border); margin-top: 60px; padding: 28px 0; color: var(--muted); font-size: 13px; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
-
+    /* Модалка настроек */
     dialog {
-      max-width: 600px;
-      width: calc(100% - 32px);
+      max-width: 520px;
+      width: calc(100% - 28px);
       padding: 0;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      background: #111626;
+      border-radius: 22px;
+      background: var(--panel);
       color: var(--text);
     }
-    dialog::backdrop { background: #03050acc; backdrop-filter: blur(6px); }
-    .modal-inner { padding: 32px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 20px; }
-    .close {
-      background: #1c233b;
+    dialog::backdrop { background: #02040acc; backdrop-filter: blur(6px); }
+    .modal-inner { padding: 26px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .close-btn {
+      background: #1c243b;
       border: 0;
       color: white;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 22px;
-      line-height: 1;
+      font-size: 20px;
     }
-    .article-text p { color: #cbd3e8; margin: 0 0 14px; }
+    .setting-row {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row label { display: block; font-weight: 700; margin-bottom: 8px; font-size: .92rem; }
+    .color-swatches { display: flex; gap: 10px; }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+    .swatch.active { border-color: white; transform: scale(1.1); }
+    .sim-launch-card {
+      background: linear-gradient(135deg, #1d163b, #0e1a36);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
 
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .planet { width: 170px; height: 170px; }
-      .planet::after { inset: 48px -55px; border-width: 18px; }
-      .space-art { min-height: 280px; }
+    /* Симулятор звёзд */
+    #star-sim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 20% 80%, #151030, #05070f 70%);
+      overflow: hidden;
+      user-select: none;
     }
-    @media (max-width: 600px) {
-      nav { min-height: 70px; }
-      .hero { grid-template-columns: 1fr; padding: 45px 0 30px; gap: 10px; }
-      h1 { letter-spacing: -2px; }
-      .space-art { min-height: 245px; }
+    .sim-hud {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .sim-hud > * { pointer-events: auto; }
+    .sim-badge {
+      background: #0c1122cc;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .sim-bg-planet {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: .55;
+    }
+    .sim-star {
+      position: absolute;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -50%);
+      transition: transform .15s;
+      z-index: 5;
+      padding: 10px;
+    }
+    .sim-star:hover { transform: translate(-50%, -50%) scale(1.25); }
+    .star-core {
+      border-radius: 50%;
+      box-shadow: 0 0 18px 5px currentColor;
+    }
+    .star-label {
+      margin-top: 6px;
+      font-size: .72rem;
+      font-weight: 700;
+      color: #e6ecff;
+      background: #070a14aa;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .star-popup {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(440px, calc(100% - 28px));
+      background: #101629ee;
+      border: 1px solid var(--accent);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 20px;
+      z-index: 20;
+      display: none;
+      box-shadow: 0 15px 40px #000000aa;
+    }
+
+    footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 24px 0; color: var(--muted); font-size: .82rem; text-align: center; }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 36px 0 24px; }
+      .hero p { margin-inline: auto; }
+      .detail-hero { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
       .section-top { flex-direction: column; align-items: stretch; }
       .search-wrap { width: 100%; }
-      .grid { grid-template-columns: 1fr; }
-      .card-art { height: 155px; }
-      .modal-inner { padding: 24px; }
-      .art-caption { font-size: 9px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
+  <div class="stars-bg" id="stars-bg"></div>
 
   <header>
-    <nav class="container" aria-label="Основная навигация">
-      <a href="#" class="logo" aria-label="Космопедия — на главную">✦ Космо<span>педия</span></a>
-      <a href="#encyclopedia" class="nav-link">Энциклопедия ↗</a>
+    <nav class="container">
+      <a href="#" class="logo" id="logo-home">✦ Космо<span>педия</span></a>
+      <div class="nav-actions">
+        <button class="nav-btn highlight" id="open-sim-quick">✨ Симулятор звёзд</button>
+        <button class="nav-btn" id="open-settings">⚙️ Настройки</button>
+      </div>
     </nav>
   </header>
 
-  <main class="container">
-    <section class="hero" aria-labelledby="hero-title">
+  <main class="container" id="home-view">
+    <section class="hero">
       <div>
-        <div class="eyebrow">Твоё путешествие начинается здесь</div>
-        <h1 id="hero-title">Космос ближе,<br>чем <span>кажется.</span></h1>
-        <p>От соседних планет до далёких галактик. Исследуй Вселенную — по одной истории за раз.</p>
-        <a href="#encyclopedia" class="primary">Начать исследование ↗</a>
+        <div class="eyebrow">Интерактивный атлас Вселенной</div>
+        <h1>Космос ближе,<br>чем <span>кажется.</span></h1>
+        <p>Выбирай планету, звезду или галактику и изучай её по разделам: от цифр и строения до космических миссий.</p>
+        <a href="#encyclopedia" class="primary">Открыть карту знаний ↓</a>
       </div>
-      <div class="space-art" role="img" aria-label="Стилизованная планета с кольцами">
+      <div class="space-art">
         <div class="planet"></div>
-        <span class="art-caption">Вселенная, полная открытий</span>
       </div>
     </section>
 
-    <section id="encyclopedia" aria-labelledby="catalog-title">
+    <section id="encyclopedia">
       <div class="section-top">
         <div>
-          <h2 id="catalog-title">Карта знаний</h2>
-          <p id="result-count" role="status" aria-live="polite"></p>
+          <h2>Карта знаний</h2>
+          <p id="result-count"></p>
         </div>
         <div class="search-wrap">
-          <input
-            class="search"
-            id="search"
-            type="search"
-            aria-label="Поиск по энциклопедии"
-            placeholder="Найти планету, звезду, галактику…"
-          >
+          <input class="search" id="search" type="search" placeholder="Поиск: Юпитер, Луна, Марс…">
         </div>
       </div>
 
-      <div class="filters" role="group" aria-label="Категории">
-        <button class="filter active" data-category="Все" aria-pressed="true">Все объекты</button>
-        <button class="filter" data-category="Планеты" aria-pressed="false">Планеты</button>
-        <button class="filter" data-category="Звёзды" aria-pressed="false">Звёзды</button>
-        <button class="filter" data-category="Галактики" aria-pressed="false">Галактики</button>
-        <button class="filter" data-category="Явления" aria-pressed="false">Явления</button>
+      <div class="filters">
+        <button class="filter active" data-category="Все">Все объекты</button>
+        <button class="filter" data-category="Планеты">Планеты</button>
+        <button class="filter" data-category="Спутники">Спутники</button>
+        <button class="filter" data-category="Звёзды">Звёзды</button>
+        <button class="filter" data-category="Галактики">Галактики</button>
+        <button class="filter" data-category="Явления">Явления</button>
       </div>
 
       <div class="grid" id="articles"></div>
     </section>
-
-    <aside class="note">
-      <div class="eyebrow">Минута космоса</div>
-      <h2>Смотреть вдаль — значит смотреть в прошлое</h2>
-      <p>Свету нужно время, чтобы пройти расстояние. Поэтому далёкие звёзды и галактики мы видим такими, какими они были, когда испустили дошедший до нас свет.</p>
-    </aside>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>✦ Космопедия · Маленький гид по большой Вселенной</span>
-      <a href="#">Наверх ↑</a>
+  <!-- Отдельная страница объекта с 4 вкладками -->
+  <section class="container" id="detail-view">
+    <button class="back-btn" id="back-home">← Назад к карте знаний</button>
+    <div class="detail-hero" id="detail-hero">
+      <div class="detail-icon" id="detail-icon"></div>
+      <div>
+        <div class="tag" id="detail-category"></div>
+        <h1 id="detail-title" style="margin:6px 0 10px;font-size:2.2rem;"></h1>
+        <p id="detail-desc" style="color:var(--muted);margin:0;"></p>
+      </div>
     </div>
+
+    <div class="detail-tabs" id="detail-tabs">
+      <button class="tab-btn active" data-tab="overview">1. Обзор и цифры</button>
+      <button class="tab-btn" data-tab="structure">2. Строение</button>
+      <button class="tab-btn" data-tab="missions">3. Исследования</button>
+      <button class="tab-btn" data-tab="facts">4. Интересные факты</button>
+    </div>
+
+    <div class="tab-panel" id="tab-content"></div>
+  </section>
+
+  <footer>
+    <div class="container">✦ Космопедия · Интерактивный гид по Вселенной</div>
   </footer>
 
-  <dialog id="article-dialog" aria-labelledby="article-title">
+  <!-- Окно настроек -->
+  <dialog id="settings-dialog">
     <div class="modal-inner">
-      <div class="modal-header">
-        <div>
-          <div class="tag" id="article-category"></div>
-          <h2 id="article-title"></h2>
-        </div>
-        <button class="close" id="close-dialog" aria-label="Закрыть статью">×</button>
+      <div class="modal-top">
+        <h2 style="font-size:1.4rem;">⚙️ Настройки сайта</h2>
+        <button class="close-btn" id="close-settings">×</button>
       </div>
-      <div class="article-text" id="article-text"></div>
+
+      <div class="setting-row">
+        <label>Цвет акцента интерфейса</label>
+        <div class="color-swatches" id="swatches">
+          <button class="swatch active" data-color="#b5a1ff" style="background:#b5a1ff;"></button>
+          <button class="swatch" data-color="#65d6ff" style="background:#65d6ff;"></button>
+          <button class="swatch" data-color="#5ef2a8" style="background:#5ef2a8;"></button>
+          <button class="swatch" data-color="#ffb86c" style="background:#ffb86c;"></button>
+          <button class="swatch" data-color="#ff79c6" style="background:#ff79c6;"></button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label>Яркость фоновых звёзд: <span id="star-opacity-val">55%</span></label>
+        <input type="range" id="star-opacity" min="0" max="100" value="55" style="width:100%;">
+      </div>
+
+      <div class="setting-row">
+        <label>Размер текста</label>
+        <div style="display:flex;gap:8px;">
+          <button class="nav-btn font-opt" data-scale="0.92">Мелкий</button>
+          <button class="nav-btn font-opt" data-scale="1">Обычный</button>
+          <button class="nav-btn font-opt" data-scale="1.12">Крупный</button>
+        </div>
+      </div>
+
+      <div class="sim-launch-card">
+        <div class="eyebrow">Интерактивный режим</div>
+        <h3 style="margin:0 0 8px;">✨ Симулятор звёзд</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin:0 0 14px;">Открой ночной космос с планетами на фоне и нажимай на пролетающие звёзды, чтобы узнать их тайны.</p>
+        <button class="primary" id="launch-sim-from-settings" style="width:100%;">Запустить симулятор 🚀</button>
+      </div>
     </div>
   </dialog>
 
+  <!-- Полноэкранный Симулятор звёзд -->
+  <div id="star-sim">
+    <div class="sim-hud">
+      <div class="sim-badge">👆 Нажми на любую летящую звезду</div>
+      <button class="nav-btn" id="close-sim" style="background:#1a2238;">✕ Выйти</button>
+    </div>
+
+    <!-- Планеты на заднем фоне -->
+    <div class="sim-bg-planet" style="width:130px;height:130px;left:8%;top:18%;background:radial-gradient(circle at 30% 30%,#e89b6b,#7a3319);"></div>
+    <div class="sim-bg-planet" style="width:85px;height:85px;right:12%;top:28%;background:radial-gradient(circle at 35% 35%,#73b9ff,#1a3b70);"></div>
+    <div class="sim-bg-planet" style="width:180px;height:180px;right:18%;bottom:12%;background:radial-gradient(circle at 30% 30%,#d4be98,#574229);opacity:.35;"></div>
+
+    <div id="sim-field"></div>
+
+    <div class="star-popup" id="star-popup">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:10px;">
+        <div>
+          <div class="tag" id="sim-star-type"></div>
+          <h3 id="sim-star-name" style="margin:4px 0 8px;font-size:1.35rem;"></h3>
+        </div>
+        <button class="close-btn" id="close-star-popup">×</button>
+      </div>
+      <div id="sim-star-meta" style="color:var(--accent);font-size:.82rem;font-weight:700;margin-bottom:8px;"></div>
+      <p id="sim-star-fact" style="margin:0;color:#dce3f7;font-size:.9rem;"></p>
+    </div>
+  </div>
+
   <script>
-    const articles = [
+    const objects = [
       {
-        id: "earth", title: "Земля", category: "Планеты",
-        icon: "🌍", glow: "#2865b550",
-        description: "Наш дом: океаны, атмосфера и удивительное разнообразие жизни.",
-        paragraphs: [
-          "Земля — третья планета от Солнца. Её поверхность включает материки и океаны, а атмосфера участвует в поддержании условий, необходимых для знакомых нам форм жизни.",
-          "Внутри Земли находятся кора, мантия и ядро. Движение литосферных плит постепенно меняет облик поверхности: возникают горы, перемещаются материки, происходят землетрясения.",
-          "Естественный спутник Земли — Луна. Её притяжение вместе с притяжением Солнца вызывает приливы и отливы."
-        ]
+        id: "mercury", title: "Меркурий", category: "Планеты", icon: "🪨", glow: "#9e9e9e50",
+        desc: "Самая маленькая и ближайшая к Солнцу планета Солнечной системы.",
+        stats: [["Расстояние от Солнца", "58 млн км"], ["Сутки", "59 земных дней"], ["Температура", "от -180°C до +430°C"], ["Спутники", "0"]],
+        overview: ["Меркурий совершает полный оборот вокруг Солнца всего за 88 земных суток — быстрее любой другой планеты.", "Из-за почти полного отсутствия атмосферы тепло на планете не удерживается, поэтому перепады между днём и ночью здесь экстремальные."],
+        structure: ["Огромное железное ядро занимает около 85% радиуса планеты, делая Меркурий почти таким же плотным, как Земля.", "Вся поверхность покрыта ударными кратерами, крупнейший из которых — Равнина Жары диаметром 1550 км."],
+        missions: ["Планету изучали аппараты NASA «Маринер-10» и «Мессенджер», который составил полную карту поверхности.", "Сейчас к Меркурию летит совместная евро-японская миссия BepiColombo."],
+        facts: ["На полюсах Меркурия в глубоких кратерах, куда никогда не заглядывает Солнце, найден водяной лёд.", "Солнце на небе Меркурия выглядит почти в 3 раза больше, чем с Земли."]
       },
       {
-        id: "mars", title: "Марс", category: "Планеты",
-        icon: "🔴", glow: "#c151344a",
-        description: "Красная планета с вулканами, каньонами и следами древней воды.",
-        paragraphs: [
-          "Марс — четвёртая планета от Солнца. Красноватый оттенок его поверхности связан с оксидами железа в пыли и горных породах.",
-          "Его атмосфера разрежена и состоит преимущественно из углекислого газа. На поверхности встречаются ударные кратеры, обширные равнины и огромные вулканы.",
-          "Древние русла и особенности минералов указывают, что в прошлом на Марсе существовала жидкая вода. Изучение этих следов помогает понять историю планеты."
-        ]
+        id: "venus", title: "Венера", category: "Планеты", icon: "🌕", glow: "#e3b96450",
+        desc: "Самая горячая планета с плотной облачной атмосферой и кислотными дождями.",
+        stats: [["Расстояние от Солнца", "108 млн км"], ["Температура", "+465°C"], ["Атмосфера", "96% CO₂"], ["Спутники", "0"]],
+        overview: ["Венера почти равна Земле по размеру и массе, но условия на ней напоминают раскалённую печь из-за мощнейшего парникового эффекта.", "Это третий по яркости объект на земном небе после Солнца и Луны."],
+        structure: ["Под плотными облаками из серной кислоты скрываются вулканические равнины и горные массивы.", "Давление у поверхности Венеры в 92 раза выше земного — как на глубине 900 метров под водой."],
+        missions: ["Советские станции серии «Венера» первыми в истории совершили мягкую посадку на другую планету и передали фото поверхности.", "Радарное картографирование провела миссия «Магеллан»."],
+        facts: ["Венера вращается вокруг своей оси в обратную сторону — Солнце там встаёт на западе, а садится на востоке.", "Сутки на Венере длиннее её года (243 земных дня против 225)."]
       },
       {
-        id: "saturn", title: "Сатурн", category: "Планеты",
-        icon: "🪐", glow: "#c6a57545",
-        description: "Газовый гигант, окружённый системой колец из льда и камня.",
-        paragraphs: [
-          "Сатурн — шестая планета от Солнца. Это газовый гигант, состоящий преимущественно из водорода и гелия.",
-          "Его кольца образованы множеством отдельных частиц, главным образом водяного льда с примесью каменистого материала. Они обращаются вокруг планеты по собственным орбитам.",
-          "Сатурн окружён многочисленными спутниками. Среди них Титан с плотной атмосферой и Энцелад, из южной полярной области которого выбрасываются водяной пар и ледяные частицы."
-        ]
+        id: "earth", title: "Земля", category: "Планеты", icon: "🌍", glow: "#2865b555",
+        desc: "Наш дом: единственная известная планета с жидкими океанами на поверхности и жизнью.",
+        stats: [["Расстояние от Солнца", "150 млн км"], ["Возраст", "4,54 млрд лет"], ["Вода на поверхности", "71%"], ["Спутники", "1 (Луна)"]],
+        overview: ["Земля находится в «зоне обитаемости» Солнца, где температура позволяет воде оставаться жидкой.", "Магнитное поле и озоновый слой надёжно защищают биосферу от солнечной радиации."],
+        structure: ["Состоит из твёрдого внутреннего ядра, жидкого внешнего ядра, вязкой мантии и тонкой земной коры.", "Литосферные плиты постоянно двигаются со скоростью роста ногтей, формируя материки и горы."],
+        missions: ["Сотни спутников ежедневно отслеживают климат, океаны, леса и движение ледников Земли.", "Международная космическая станция (МКС) работает на орбите на высоте около 400 км."],
+        facts: ["Земля — единственная планета Солнечной системы, названная не в честь античного бога.", "Из-за вращения планета слегка сплюснута у полюсов."]
       },
       {
-        id: "sun", title: "Солнце", category: "Звёзды",
-        icon: "☀️", glow: "#efaa2945",
-        description: "Ближайшая к нам звезда и главный источник энергии для Земли.",
-        paragraphs: [
-          "Солнце — звезда в центре Солнечной системы. Его гравитация удерживает на орбитах планеты и множество меньших тел.",
-          "В солнечном ядре происходит термоядерный синтез: водород превращается в гелий с выделением энергии. Эта энергия постепенно переносится наружу и излучается в пространство.",
-          "Солнечная активность проявляется в пятнах, вспышках и выбросах вещества. Потоки заряженных частиц могут влиять на космическую погоду вблизи Земли."
-        ]
+        id: "moon", title: "Луна", category: "Спутники", icon: "🌙", glow: "#cfd8dc45",
+        desc: "Естественный спутник Земли и единственное небесное тело, где побывал человек.",
+        stats: [["Расстояние до Земли", "384 400 км"], ["Диаметр", "3 474 км"], ["Гравитация", "1/6 от земной"], ["Возраст", "4,5 млрд лет"]],
+        overview: ["Луна стабилизирует наклон земной оси, благодаря чему на Земле сохраняется мягкий климат и смена времён года.", "Её притяжение вызывает океанские приливы и отливы."],
+        structure: ["Поверхность делится на светлые гористые материки и тёмные базальтовые «моря» — застывшие лавовые равнины.", "Покрыта слоем лунной пыли — реголитом, образовавшимся от ударов метеоритов."],
+        missions: ["В 1969–1972 годах в рамках программы «Аполлон» на Луну высадились 12 астронавтов.", "Автоматические луноходы и орбитальные станции продолжают искать воду на южном полюсе."],
+        facts: ["Луна всегда повёрнута к Земле одной стороной из-за приливного захвата.", "Каждый год Луна отдаляется от Земли примерно на 3,8 сантиметра."]
       },
       {
-        id: "neutron", title: "Нейтронные звёзды", category: "Звёзды",
-        icon: "💠", glow: "#65ccff45",
-        description: "Чрезвычайно плотные остатки некоторых массивных звёзд.",
-        paragraphs: [
-          "Нейтронная звезда может образоваться при коллапсе ядра массивной звезды во время взрыва сверхновой. Огромная масса оказывается сжатой до размеров небольшого города.",
-          "Такие объекты обладают очень сильной гравитацией. Многие быстро вращаются и имеют мощные магнитные поля.",
-          "Некоторые нейтронные звёзды наблюдаются как пульсары: когда направленный поток излучения пересекает линию зрения Земли, телескопы регистрируют регулярные импульсы."
-        ]
+        id: "mars", title: "Марс", category: "Планеты", icon: "🔴", glow: "#c1513450",
+        desc: "Красная планета с высочайшими вулканами, глубокими каньонами и следами древних рек.",
+        stats: [["Расстояние от Солнца", "228 млн км"], ["Сутки", "24 ч 39 мин"], ["Температура", "в среднем -63°C"], ["Спутники", "2 (Фобос и Деймос)"]],
+        overview: ["Марс похож на Землю сменой сезонов и длительностью суток, но его атмосфера в 100 раз разреженнее земной.", "Красный цвет планете придаёт оксид железа (ржавчина) в почве."],
+        structure: ["На Марсе находится потухший вулкан Олимп высотой 21 км — самая высокая гора в Солнечной системе.", "На полюсах расположены шапки из водяного и сухого (углекислого) льда."],
+        missions: ["По поверхности Марса колесят роверы NASA Curiosity и Perseverance, ищущие следы древней микробной жизни.", "Вертолёт Ingenuity совершил первый управляемый полёт в атмосфере другой планеты."],
+        facts: ["Пылевые бури на Марсе могут охватывать всю планету на несколько месяцев.", "Закаты на Марсе выглядят голубоватыми из-за рассеяния света в пыльной атмосфере."]
       },
       {
-        id: "milkyway", title: "Млечный Путь", category: "Галактики",
-        icon: "🌌", glow: "#8c62d950",
-        description: "Галактика, в которой находятся Солнце, Земля и наш космический адрес.",
-        paragraphs: [
-          "Млечный Путь — спиральная галактика с перемычкой. Она включает звёзды, газ, пыль и тёмную материю.",
-          "Солнечная система расположена в диске галактики, далеко от её центра. Светлая полоса Млечного Пути на тёмном небе — это совокупное свечение множества далёких звёзд.",
-          "В центре нашей галактики находится сверхмассивная чёрная дыра, связанная с радиоисточником Стрелец A*."
-        ]
+        id: "jupiter", title: "Юпитер", category: "Планеты", icon: "🟠", glow: "#d99b6650",
+        desc: "Крупнейшая планета Солнечной системы — гигантский шар из водорода и гелия.",
+        stats: [["Расстояние от Солнца", "778 млн км"], ["Сутки", "9 ч 55 мин"], ["Масса", "в 2,5 раза больше всех планет"], ["Спутники", "95"]],
+        overview: ["Юпитер настолько массивен, что в нём легко поместились бы более 1300 планет размером с Землю.", "Его мощная гравитация служит щитом, отклоняя многие кометы от внутренних планет."],
+        structure: ["У Юпитера нет твёрдой поверхности: облака аммиака постепенно переходят в океан жидкого металлического водорода.", "Знаменитое Большое Красное Пятно — гигантский шторм, бушующий уже сотни лет."],
+        missions: ["Юпитер изучали аппараты «Вояджер», «Галилео», а сейчас на его орбите работает станция «Юнона» (Juno).", "К ледяным спутникам Юпитера направлена миссия Europa Clipper."],
+        facts: ["Четыре крупнейших спутника (Ио, Европа, Ганимед и Каллисто) открыл ещё Галилео Галилей в 1610 году.", "Под ледяной корой спутника Европа скрывается огромный океан жидкой воды."]
       },
       {
-        id: "andromeda", title: "Андромеда", category: "Галактики",
-        icon: "🌀", glow: "#4c79cc45",
-        description: "Большая соседняя галактика за пределами Млечного Пути.",
-        paragraphs: [
-          "Галактика Андромеды, также известная как M31, — крупная спиральная галактика в Местной группе, куда входит и Млечный Путь.",
-          "При тёмном небе её можно заметить без телескопа как слабое туманное пятно. Отдельные звёзды при этом не различаются: глаз воспринимает их суммарное свечение.",
-          "Наблюдения Андромеды помогают изучать устройство галактик, звёздные населения и взаимодействие больших звёздных систем."
-        ]
+        id: "saturn", title: "Сатурн", category: "Планеты", icon: "🪐", glow: "#c6a57550",
+        desc: "Властелин колец: газовый гигант с самой впечатляющей системой ледяных колец.",
+        stats: [["Расстояние от Солнца", "1,4 млрд км"], ["Год на Сатурне", "29,5 земных лет"], ["Плотность", "ниже плотности воды"], ["Спутники", "146"]],
+        overview: ["Сатурн — вторая по величине планета Солнечной системы и самая далёкая из планет, хорошо видимых невооружённым глазом.", "Система его колец простирается на 280 000 км в ширину, но их толщина местами всего 10–30 метров."],
+        structure: ["Состоит преимущественно из водорода и гелия, а кольца образованы миллиардами обломков чистого водяного льда.", "На северном полюсе планеты бушует загадочный устойчивый ураган в форме правильного шестиугольника."],
+        missions: ["Станция «Кассини» 13 лет исследовала Сатурн, а зонд «Гюйгенс» совершил посадку на его спутник Титан."],
+        facts: ["Средняя плотность Сатурна меньше плотности воды — в гигантском океане он бы не утонул.", "На спутнике Титан есть озёра и реки из жидкого метана."]
       },
       {
-        id: "blackhole", title: "Чёрные дыры", category: "Явления",
-        icon: "⚫", glow: "#bc723e55",
-        description: "Области пространства-времени, из которых свет не может выйти наружу.",
-        paragraphs: [
-          "Чёрная дыра — область пространства-времени, ограниченная горизонтом событий. Изнутри этой границы никакой сигнал, включая свет, не может достичь удалённого внешнего наблюдателя.",
-          "Чёрные дыры обнаруживают по их воздействию на окружающие звёзды и газ, по излучению нагретого вещества рядом с ними и по гравитационным волнам от слияний.",
-          "Чёрная дыра не является космическим пылесосом. На большом расстоянии её гравитационное действие определяется массой так же, как у других объектов."
-        ]
+        id: "uranus", title: "Уран", category: "Планеты", icon: "🩵", glow: "#7ce0eb50",
+        desc: "Ледяной гигант, который вращается вокруг Солнца «лёжа на боку».",
+        stats: [["Расстояние от Солнца", "2,9 млрд км"], ["Температура", "до -224°C"], ["Наклон оси", "98 градусов"], ["Спутники", "28"]],
+        overview: ["Уран стал первой планетой, открытой с помощью телескопа (Уильям Гершель, 1781 год).", "Нежно-голубой цвет планете придаёт газ метан в верхних слоях атмосферы, поглощающий красный свет."],
+        structure: ["Под водородно-гелиевой атмосферой находится горячая плотная мантия из воды, аммиака и метанового льда.", "У Урана есть 13 тонких тёмных колец."],
+        missions: ["Единственный аппарат, пролетевший мимо Урана, — «Вояджер-2» в январе 1986 года."],
+        facts: ["Из-за экстремального наклона оси день и ночь на полюсах Урана длятся по 42 земных года.", "Спутники Урана названы в честь персонажей пьес Шекспира и Александра Поупа."]
       },
       {
-        id: "nebula", title: "Туманности", category: "Явления",
-        icon: "✨", glow: "#c75aa64a",
-        description: "Межзвёздные облака газа и пыли — колыбели и следы жизни звёзд.",
-        paragraphs: [
-          "Туманности — облака межзвёздного газа и пыли. Они различаются происхождением и тем, как взаимодействуют со светом.",
-          "Эмиссионные туманности светятся благодаря возбуждённому газу. Отражательные рассеивают свет соседних звёзд, а тёмные закрывают более яркий фон.",
-          "В плотных областях некоторых молекулярных облаков рождаются звёзды. Другие туманности образуются из вещества, которое звёзды выбрасывают на поздних этапах своей эволюции."
-        ]
+        id: "neptune", title: "Нептун", category: "Планеты", icon: "🔵", glow: "#3b66e055",
+        desc: "Самая далёкая планета Солнечной системы с самыми быстрыми сверхзвуковыми ветрами.",
+        stats: [["Расстояние от Солнца", "4,5 млрд км"], ["Год на Нептуне", "165 земных лет"], ["Скорость ветра", "до 2 100 км/ч"], ["Спутники", "16"]],
+        overview: ["Нептун невозможно увидеть без телескопа. Его существование сначала вычислили математически по отклонениям орбиты Урана.", "С момента открытия в 1846 году он успел сделать всего один полный оборот вокруг Солнца (в 2011 году)."],
+        structure: ["По внутреннему строению похож на Уран: ледяная мантия над каменистым ядром и бурная атмосфера."],
+        missions: ["В 1989 году мимо Нептуна пролетел «Вояджер-2», передавший первые снимки планеты и её спутника Тритона."],
+        facts: ["На Нептуне дуют самые сильные ветры в Солнечной системе — быстрее скорости звука.", "Главный спутник Тритон движется по орбите в обратную сторону, вероятно, он был захвачен из пояса Койпера."]
+      },
+      {
+        id: "sun", title: "Солнце", category: "Звёзды", icon: "☀️", glow: "#efaa2955",
+        desc: "Наша родная звезда — жёлтый карлик, удерживающий всю Солнечную систему.",
+        stats: [["Тип звезды", "Жёлтый карлик (G2V)"], ["Температура ядра", "15 млн °C"], ["Температура поверхности", "5 500 °C"], ["Доля массы системы", "99,86%"]],
+        overview: ["Солнце — главный источник света и тепла, без которого жизнь на Земле была бы невозможна.", "Свет от Солнца долетает до Земли за 8 минут 20 секунд."],
+        structure: ["В ядре каждую секунду 600 миллионов тонн водорода превращаются в гелий в ходе термоядерного синтеза.", "Внешняя атмосфера Солнца (корона) раскалена до миллионов градусов и видна во время полных затмений."],
+        missions: ["Солнечный зонд Parker Solar Probe подошёл к Солнцу ближе любого аппарата в истории, коснувшись его короны."],
+        facts: ["Внутри Солнца могло бы поместиться около 1,3 миллиона таких планет, как Земля.", "Солнце вращается вокруг центра Млечного Пути со скоростью около 220 км/с."]
+      },
+      {
+        id: "neutron", title: "Нейтронные звёзды", category: "Звёзды", icon: "💠", glow: "#65ccff50",
+        desc: "Сверхплотные космические маяки, рождённые после взрыва сверхновых.",
+        stats: [["Диаметр", "около 20 км"], ["Масса", "1,4–2 массы Солнца"], ["Вращение", "до 700 об/сек"], ["Плотность", "100 млн тонн в см³"]],
+        overview: ["Когда массивная звезда исчерпывает топливо, её ядро сжимается под действием гравитации до размеров небольшого города.", "Протоны и электроны вдавливаются друг в друга, образуя нейтроны."],
+        structure: ["Имеют сверхпрочную кристаллическую кору толщиной около километра и сверхтекучую нейтронную сердцевину.", "Обладают магнитным полем в триллионы раз сильнее земного."],
+        missions: ["Нейтронные звёзды (пульсары) изучают радиотелескопы и рентгеновские обсерватории на орбите."],
+        facts: ["Чайная ложка вещества нейтронной звезды весила бы на Земле около миллиарда тонн — как гора Эверест.", "Пульсары вращаются настолько стабильно, что их используют как космические атомные часы."]
+      },
+      {
+        id: "milkyway", title: "Млечный Путь", category: "Галактики", icon: "🌌", glow: "#8c62d955",
+        desc: "Наш гигантский звёздный остров, насчитывающий сотни миллиардов звёзд.",
+        stats: [["Диаметр", "100 000 световых лет"], ["Число звёзд", "200–400 млрд"], ["Тип", "Спиральная с перемычкой"], ["Центр", "Чёрная дыра Стрелец A*"]],
+        overview: ["Млечный Путь — спиральная галактика, в одном из рукавов которой (рукаве Ориона) находится наша Солнечная система.", "В ясную безлунную ночь мы видим её диск с ребра как светящуюся туманную полосу через всё небо."],
+        structure: ["Состоит из центрального утолщения (балджа), тонкого спирального диска с молодыми звёздами и огромного гало тёмной материи."],
+        missions: ["Европейский телескоп Gaia составил точнейшую 3D-карту почти двух миллиардов звёзд Млечного Пути."],
+        facts: ["Один оборот вокруг центра Млечного Пути (галактический год) Солнце совершает за 230 миллионов лет.", "В 2022 году астрономы получили первое прямое изображение тени чёрной дыры в центре нашей галактики."]
+      },
+      {
+        id: "andromeda", title: "Андромеда", category: "Галактики", icon: "🌀", glow: "#4c79cc50",
+        desc: "Ближайшая к нам крупная спиральная галактика и самый далёкий объект, видимый глазом.",
+        stats: [["Расстояние", "2,5 млн световых лет"], ["Диаметр", "220 000 световых лет"], ["Число звёзд", "около 1 триллиона"], ["Обозначение", "M31"]],
+        overview: ["Галактика Андромеды — крупнейший участник нашей Местной группы галактик.", "Свет, который мы видим от неё сегодня, отправился в путь ещё тогда, когда на Земле только появлялись древние предки человека."],
+        structure: ["Содержит примерно вдвое больше звёзд, чем Млечный Путь, и окружена десятками карликовых галактик-спутников."],
+        missions: ["Телескоп «Хаббл» сделал панорамный снимок Андромеды разрешением 1,5 миллиарда пикселей, различив более 100 миллионов отдельных звёзд."],
+        facts: ["Андромеда и Млечный Путь несутся навстречу друг другу со скоростью 110 км/с и столкнутся примерно через 4,5 миллиарда лет.", "Из-за огромных расстояний между звёздами при слиянии галактик сами звёзды почти не столкнутся."]
+      },
+      {
+        id: "blackhole", title: "Чёрные дыры", category: "Явления", icon: "⚫", glow: "#bc723e55",
+        desc: "Загадочные области пространства-времени с гравитацией, не выпускающей даже свет.",
+        stats: [["Граница", "Горизонт событий"], ["Скорость убегания", "больше скорости света"], ["Типы", "Звёздные и сверхмассивные"], ["Первое фото", "2019 год (M87*)"]],
+        overview: ["Чёрная дыра возникает, когда огромная масса сжимается в предельно малый объём.", "Вблизи горизонта событий время для внешнего наблюдателя замедляется почти до полной остановки."],
+        structure: ["В центре скрывается сингулярность, а вокруг часто вращается раскалённый аккреционный диск из захваченного газа и пыли."],
+        missions: ["Сеть радиотелескопов Event Horizon Telescope (EHT) впервые сфотографировала тень чёрной дыры, а детекторы LIGO поймали гравитационные волны от их слияния."],
+        facts: ["Чёрная дыра не «засасывает» всё вокруг как пылесос: если заменить Солнце чёрной дырой той же массы, Земля продолжит вращаться по прежней орбите.", "В центре почти каждой крупной галактики живёт сверхмассивная чёрная дыра."]
+      },
+      {
+        id: "nebula", title: "Туманности", category: "Явления", icon: "✨", glow: "#c75aa650",
+        desc: "Гигантские разноцветные облака газа и пыли — звёздные ясли Вселенной.",
+        stats: [["Состав", "Водород, гелий, космическая пыль"], ["Размеры", "от 1 до сотен световых лет"], ["Известные", "Туманность Ориона, Крабовидная"], ["Роль", "Рождение новых звёзд"]],
+        overview: ["Туманности бывают колыбелями звёзд, где сжимается газ, или красивыми остатками погибших звёзд, сбросивших оболочку.", "Их яркие цвета на снимках телескопов возникают из-за свечения ионизированного водорода, кислорода и серы."],
+        structure: ["Делятся на эмиссионные (светятся сами), отражательные (отражают свет соседних звёзд) и тёмные (закрывают звёзды позади себя)."],
+        missions: ["Космический телескоп «Джеймс Уэбб» в инфракрасном диапазоне заглядывает сквозь плотную пыль туманностей, показывая рождение новых планетных систем."],
+        facts: ["Знаменитые «Столпы Творения» в туманности Орла имеют высоту около 4–5 световых лет.", "Туманность Ориона можно увидеть невооружённым глазом как туманное пятнышко в «мече» созвездия Ориона."]
       }
     ];
 
+    const simStarsData = [
+      { name: "Сириус", type: "Бело-голубая звезда (A1V)", color: "#a8e6ff", size: 14, dist: "8,6 световых лет", fact: "Самая яркая звезда ночного неба Земли. На самом деле это двойная система из яркого Сириуса A и крошечного белого карлика Сириуса B." },
+      { name: "Бетельгейзе", type: "Красный сверхгигант", color: "#ff7847", size: 18, dist: "550 световых лет", fact: "Если поместить Бетельгейзе на место Солнца, она поглотит орбиты Меркурия, Венеры, Земли и Марса. В будущем она взорвётся как сверхновая." },
+      { name: "Полярная звезда", type: "Жёлтый сверхгигант", color: "#fff0a6", size: 12, dist: "433 световых года", fact: "Находится почти точно над Северным полюсом Земли, поэтому всегда указывает направление на север и остаётся неподвижной на небе." },
+      { name: "Ригель", type: "Голубой сверхгигант", color: "#70b5ff", size: 16, dist: "860 световых лет", fact: "Одна из самых мощных звёзд в нашей части Галактики: она светится примерно в 120 000 раз ярче Солнца." },
+      { name: "Проксима Центавра", type: "Красный карлик", color: "#ff5c5c", size: 10, dist: "4,24 световых года", fact: "Ближайшая к Солнцу звезда. Вокруг неё вращается экзопланета Проксима b, похожая по размеру на Землю." },
+      { name: "Вега", type: "Белая звезда", color: "#e3f4ff", size: 14, dist: "25 световых лет", fact: "Одна из первых звёзд, которую сфотографировали (в 1850 году). Через 12 000 лет именно Вега станет новой Полярной звездой." },
+      { name: "Арктур", type: "Оранжевый гигант", color: "#ffb15e", size: 15, dist: "37 световых лет", fact: "Самая яркая звезда Северного полушария неба. Она в 25 раз шире Солнца и движется через нашу Галактику с огромной скоростью." },
+      { name: "Антарес", type: "Красный сверхгигант", color: "#ff5938", size: 17, dist: "550 световых лет", fact: "Сердце созвездия Скорпиона. Название переводится как «Соперник Марса» из-за схожего ярко-красного цвета." }
+    ];
+
     const grid = document.querySelector("#articles");
-    const search = document.querySelector("#search");
-    const filters = document.querySelectorAll(".filter");
-    const dialog = document.querySelector("#article-dialog");
-    let category = "Все";
+    const searchInput = document.querySelector("#search");
+    const filterBtns = document.querySelectorAll(".filter");
+    const homeView = document.querySelector("#home-view");
+    const detailView = document.querySelector("#detail-view");
+    let currentCategory = "Все";
+    let activeObject = null;
+    let activeTab = "overview";
 
-    function normalize(text) {
-      return text.toLocaleLowerCase("ru").replaceAll("ё", "е");
-    }
-
-    function render() {
-      const query = normalize(search.value.trim());
-
-      const found = articles.filter(article => {
-        const inCategory = category === "Все" || article.category === category;
-        const searchable = [
-          article.title, article.category,
-          article.description, ...article.paragraphs
-        ].join(" ");
-        return inCategory && normalize(searchable).includes(query);
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase().replaceAll("ё", "е");
+      const filtered = objects.filter(item => {
+        const catMatch = currentCategory === "Все" || item.category === currentCategory;
+        const text = (item.title + " " + item.category + " " + item.desc).toLowerCase().replaceAll("ё", "е");
+        return catMatch && text.includes(q);
       });
 
-      document.querySelector("#result-count").textContent =
-        `Материалов найдено: ${found.length}`;
+      document.querySelector("#result-count").textContent = `Объектов в каталоге: ${filtered.length}`;
+      grid.innerHTML = "";
 
-      grid.replaceChildren();
-
-      if (!found.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "Пока ничего не найдено. Попробуй другое слово или категорию.";
-        grid.append(empty);
-        return;
-      }
-
-      found.forEach(article => {
+      filtered.forEach(item => {
         const card = document.createElement("article");
         card.className = "card";
-        card.style.setProperty("--glow", article.glow);
-
+        card.style.setProperty("--glow", item.glow);
         card.innerHTML = `
-          <div class="card-art" aria-hidden="true">${article.icon}</div>
+          <div class="card-art">${item.icon}</div>
           <div class="card-body">
-            <div class="tag">${article.category}</div>
-            <h3>${article.title}</h3>
-            <p>${article.description}</p>
-            <button class="read" aria-label="Читать: ${article.title}">
-              Исследовать ↗
-            </button>
+            <div class="tag">${item.category}</div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <button class="read">Открыть страницы (4) →</button>
           </div>
         `;
-
-        card.querySelector("button").addEventListener("click", () => {
-          document.querySelector("#article-title").textContent = article.title;
-          document.querySelector("#article-category").textContent = article.category;
-
-          const content = document.querySelector("#article-text");
-          content.replaceChildren(...article.paragraphs.map(text => {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = text;
-            return paragraph;
-          }));
-
-          dialog.showModal();
-        });
-
+        card.querySelector("button").addEventListener("click", () => openDetail(item));
         grid.append(card);
       });
     }
 
-    filters.forEach(button => {
-      button.addEventListener("click", () => {
-        category = button.dataset.category;
-        filters.forEach(filter => {
-          const active = filter === button;
-          filter.classList.toggle("active", active);
-          filter.setAttribute("aria-pressed", String(active));
-        });
-        render();
+    function openDetail(item) {
+      activeObject = item;
+      activeTab = "overview";
+      homeView.style.display = "none";
+      detailView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.querySelector("#detail-icon").textContent = item.icon;
+      document.querySelector("#detail-hero").style.setProperty("--glow", item.glow);
+      document.querySelector("#detail-category").textContent = item.category;
+      document.querySelector("#detail-title").textContent = item.title;
+      document.querySelector("#detail-desc").textContent = item.desc;
+
+      updateTabsUI();
+      renderTabContent();
+    }
+
+    function updateTabsUI() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === activeTab);
+      });
+    }
+
+    function renderTabContent() {
+      const box = document.querySelector("#tab-content");
+      if (!activeObject) return;
+
+      if (activeTab === "overview") {
+        const statsHtml = activeObject.stats.map(([k, v]) => `
+          <div class="stat-box">
+            <div class="stat-label">${k}</div>
+            <div class="stat-val">${v}</div>
+          </div>
+        `).join("");
+        const pHtml = activeObject.overview.map(p => `<p>${p}</p>`).join("");
+        box.innerHTML = `<div class="stats-grid">${statsHtml}</div>${pHtml}`;
+      } else if (activeTab === "structure") {
+        box.innerHTML = `<h3 style="margin-top:0;">Внутреннее устройство и поверхность</h3>` +
+          activeObject.structure.map(p => `<p>${p}</p>`).join("");
+      } else if (activeTab === "missions") {
+        box.innerHTML = `<h3 style="margin-top:0;">Космические миссии и открытия</h3>` +
+          activeObject.missions.map(p => `<p>${p}</p>`).join("");
+      } else if (activeTab === "facts") {
+        box.innerHTML = `<h3 style="margin-top:0;">Удивительные факты</h3><ul class="fact-list">` +
+          activeObject.facts.map(f => `<li>${f}</li>`).join("") + `</ul>`;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        updateTabsUI();
+        renderTabContent();
       });
     });
 
-    search.addEventListener("input", render);
-    document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
+    function goHome() {
+      detailView.style.display = "none";
+      homeView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    dialog.addEventListener("click", event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      const outside = event.clientX < rect.left || event.clientX > rect.right ||
-                      event.clientY < rect.top || event.clientY > rect.bottom;
-      if (outside) dialog.close();
+    document.querySelector("#back-home").addEventListener("click", goHome);
+    document.querySelector("#logo-home").addEventListener("click", e => { e.preventDefault(); goHome(); });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentCategory = btn.dataset.category;
+        filterBtns.forEach(b => b.classList.toggle("active", b === btn));
+        renderGrid();
+      });
+    });
+    searchInput.addEventListener("input", renderGrid);
+
+    // Настройки
+    const settingsDialog = document.querySelector("#settings-dialog");
+    document.querySelector("#open-settings").addEventListener("click", () => settingsDialog.showModal());
+    document.querySelector("#close-settings").addEventListener("click", () => settingsDialog.close());
+
+    document.querySelectorAll(".swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        document.documentElement.style.setProperty("--accent", sw.dataset.color);
+        document.querySelectorAll(".swatch").forEach(s => s.classList.toggle("active", s === sw));
+      });
     });
 
-    render();
+    const opacitySlider = document.querySelector("#star-opacity");
+    opacitySlider.addEventListener("input", () => {
+      document.querySelector("#stars-bg").style.opacity = opacitySlider.value / 100;
+      document.querySelector("#star-opacity-val").textContent = opacitySlider.value + "%";
+    });
+
+    document.querySelectorAll(".font-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.documentElement.style.setProperty("--font-scale", btn.dataset.scale);
+      });
+    });
+
+    // Симулятор звёзд
+    const simContainer = document.querySelector("#star-sim");
+    const simField = document.querySelector("#sim-field");
+    const starPopup = document.querySelector("#star-popup");
+    let simAnimId = null;
+    let starNodes = [];
+
+    function startSimulator() {
+      settingsDialog.close();
+      simContainer.style.display = "block";
+      starPopup.style.display = "none";
+      simField.innerHTML = "";
+      starNodes = [];
+
+      simStarsData.forEach((st, idx) => {
+        const el = document.createElement("div");
+        el.className = "sim-star";
+        el.style.color = st.color;
+        el.innerHTML = `
+          <div class="star-core" style="width:${st.size}px;height:${st.size}px;background:${st.color};"></div>
+          <span class="star-label">${st.name}</span>
+        `;
+        const state = {
+          el,
+          x: 10 + ((idx * 13) % 80),
+          y: 15 + ((idx * 17) % 65),
+          vx: (idx % 2 === 0 ? 1 : -1) * (0.018 + (idx % 4) * 0.006),
+          vy: (idx % 3 === 0 ? 1 : -1) * (0.012 + (idx % 3) * 0.005)
+        };
+        el.addEventListener("click", () => {
+          document.querySelector("#sim-star-type").textContent = st.type;
+          document.querySelector("#sim-star-name").textContent = st.name;
+          document.querySelector("#sim-star-meta").textContent = "Расстояние: " + st.dist;
+          document.querySelector("#sim-star-fact").textContent = st.fact;
+          starPopup.style.display = "block";
+        });
+        simField.append(el);
+        starNodes.push(state);
+      });
+
+      function animate() {
+        starNodes.forEach(s => {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < 6 || s.x > 94) s.vx *= -1;
+          if (s.y < 12 || s.y > 82) s.vy *= -1;
+          s.el.style.left = s.x + "%";
+          s.el.style.top = s.y + "%";
+        });
+        simAnimId = requestAnimationFrame(animate);
+      }
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+      animate();
+    }
+
+    function stopSimulator() {
+      simContainer.style.display = "none";
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+    }
+
+    document.querySelector("#open-sim-quick").addEventListener("click", startSimulator);
+    document.querySelector("#launch-sim-from-settings").addEventListener("click", startSimulator);
+    document.querySelector("#close-sim").addEventListener("click", stopSimulator);
+    document.querySelector("#close-star-popup").addEventListener("click", () => starPopup.style.display = "none");
+
+    renderGrid();
   </script>
 </body>
 </html>
