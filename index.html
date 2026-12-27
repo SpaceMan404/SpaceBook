@@ -1,690 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Космопедия — Интерактивный фотоатлас Вселенной</title>
-<style>
-:root{
-  --bg:#060412;
-  --glass:rgba(36, 24, 68, 0.42);
-  --glass-hover:rgba(52, 35, 96, 0.58);
-  --bdr:rgba(196, 174, 255, 0.24);
-  --txt:#f6f3ff;
-  --mut:#c4b8e8;
-  --acc:#c4a7ff;
-  --acc-glow:rgba(196, 167, 255, 0.45);
-  --fs:16px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font:var(--fs)/1.6 system-ui,-apple-system,sans-serif;
-  background:radial-gradient(ellipse at 20% 0%, #24134d 0%, #0d0824 45%, #04030c 100%);
-  background-attachment:fixed;
-  color:var(--txt);
-  overflow-x:hidden;
-  min-height:100vh;
-}
-#bgCanvas{
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-}
-.wrap{width:min(1140px,100% - 32px);margin:0 auto}
-
-/* Прозрачный стеклянный интерфейс (Glassmorphism) */
-header{
-  position:sticky;
-  top:12px;
-  z-index:20;
-  margin:12px auto 0;
-  width:min(1140px,100% - 24px);
-  background:rgba(28, 18, 56, 0.48);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border:1px solid var(--bdr);
-  border-radius:22px;
-  box-shadow:0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
-}
-nav{min-height:66px;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;cursor:pointer;letter-spacing:-0.4px;display:flex;align-items:center;gap:6px}
-.logo span{color:var(--acc);text-shadow:0 0 18px var(--acc-glow)}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
-
-button{
-  font:inherit;
-  cursor:pointer;
-  border:1px solid var(--bdr);
-  background:rgba(180, 150, 255, 0.1);
-  backdrop-filter:blur(10px);
-  color:var(--txt);
-  padding:8px 15px;
-  border-radius:99px;
-  font-size:13px;
-  font-weight:600;
-  transition:all .22s ease;
-}
-button:hover{
-  background:rgba(196, 167, 255, 0.22);
-  border-color:var(--acc);
-  transform:translateY(-1px);
-  box-shadow:0 4px 16px rgba(196, 167, 255, 0.2);
-}
-button.act,button.pri{
-  background:linear-gradient(135deg, var(--acc), #9d75ff);
-  color:#120829;
-  border-color:transparent;
-  font-weight:700;
-  box-shadow:0 4px 20px var(--acc-glow);
-}
-
-.hero{
-  padding:46px 0 28px;
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:28px;
-  align-items:center;
-}
-.hero-box{
-  background:var(--glass);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--bdr);
-  border-radius:26px;
-  padding:32px;
-  box-shadow:0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:8px 0 14px;letter-spacing:-1.2px}
-h1 span{color:var(--acc);text-shadow:0 0 28px var(--acc-glow)}
-.hero-img-wrap{position:relative;display:grid;place-items:center}
-.hero-img{
-  width:min(260px,72vw);
-  height:min(260px,72vw);
-  border-radius:50%;
-  object-fit:cover;
-  box-shadow:0 0 70px rgba(196, 167, 255, 0.35), inset -15px -15px 30px rgba(0,0,0,0.7);
-  background:#000;
-  border:1px solid rgba(255,255,255,0.15);
-  animation:floatPlanet 7s ease-in-out infinite;
-}
-@keyframes floatPlanet{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
-.bar{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  margin:22px 0;
-  background:var(--glass);
-  backdrop-filter:blur(14px);
-  border:1px solid var(--bdr);
-  padding:14px 18px;
-  border-radius:20px;
-}
-input[type=search]{
-  padding:11px 16px;
-  border-radius:14px;
-  border:1px solid var(--bdr);
-  background:rgba(12, 8, 28, 0.55);
-  color:#fff;
-  width:min(320px,100%);
-  outline:none;
-}
-input[type=search]:focus{border-color:var(--acc);box-shadow:0 0 14px var(--acc-glow)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}
-.card{
-  background:var(--glass);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--bdr);
-  border-radius:20px;
-  overflow:hidden;
-  transition:all .25s ease;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  box-shadow:0 8px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
-}
-.card:hover{
-  transform:translateY(-6px);
-  background:var(--glass-hover);
-  border-color:var(--acc);
-  box-shadow:0 16px 36px rgba(130, 90, 255, 0.25);
-}
-.card-pic{
-  width:100%;
-  height:185px;
-  object-fit:cover;
-  background:#020206;
-  display:block;
-  border-bottom:1px solid var(--bdr);
-}
-.card-body{padding:18px;flex:1;display:flex;flex-direction:column}
-.tag{color:var(--acc);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.6px}
-.card h3{margin:6px 0 8px;font-size:20px}
-.card p{margin:0 0 16px;color:var(--mut);font-size:14px;flex:1}
-
-.view{display:none}.view.show{display:block;padding:28px 0}
-.detail-panel{
-  background:var(--glass);
-  backdrop-filter:blur(18px);
-  border:1px solid var(--bdr);
-  border-radius:24px;
-  padding:26px;
-  margin-top:16px;
-  box-shadow:0 12px 40px rgba(0,0,0,0.45);
-}
-.detail-head{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.detail-pic{
-  width:125px;
-  height:125px;
-  border-radius:50%;
-  object-fit:cover;
-  border:2px solid var(--acc);
-  background:#000;
-  box-shadow:0 0 35px var(--acc-glow);
-}
-.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.box{
-  background:rgba(15, 10, 34, 0.55);
-  border:1px solid var(--bdr);
-  border-radius:18px;
-  padding:22px;
-  line-height:1.75;
-  font-size:1.03em;
-}
-
-dialog{
-  max-width:480px;
-  width:calc(100% - 28px);
-  background:rgba(26, 17, 54, 0.78);
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
-  color:var(--txt);
-  border:1px solid var(--bdr);
-  border-radius:22px;
-  padding:24px;
-  box-shadow:0 20px 50px rgba(0,0,0,0.65);
-}
-dialog::backdrop{background:rgba(4,2,12,0.72);backdrop-filter:blur(6px)}
-.row{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
-.swatches{display:flex;gap:8px}.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff6;padding:0}
-
-/* Реалистичный симулятор звёзд */
-#sim{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  background:#020108;
-  display:none;
-  overflow:hidden;
-}
-#sim.on{display:block}
-#simCanvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:block;
-  cursor:crosshair;
-}
-.sim-hud{
-  position:relative;
-  z-index:2;
-  margin:14px auto;
-  width:min(1100px,calc(100% - 28px));
-  padding:12px 18px;
-  border-radius:18px;
-  background:rgba(26, 17, 54, 0.52);
-  backdrop-filter:blur(14px);
-  border:1px solid var(--bdr);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.sim-card{
-  position:fixed;
-  bottom:22px;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(450px,calc(100% - 32px));
-  background:rgba(24, 15, 50, 0.78);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border:1px solid var(--acc);
-  border-radius:20px;
-  padding:20px;
-  z-index:3;
-  display:none;
-  box-shadow:0 14px 44px rgba(0,0,0,0.7), 0 0 25px var(--acc-glow);
-}
-.sim-card-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.sim-card-pic{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--acc);background:#000}
-
-footer{
-  border-top:1px solid var(--bdr);
-  margin-top:54px;
-  padding:24px 0;
-  color:var(--mut);
-  font-size:13px;
-  text-align:center;
-  background:rgba(16, 10, 36, 0.4);
-  backdrop-filter:blur(10px);
-}
-@media(max-width:720px){
-  .hero{grid-template-columns:1fr;text-align:center}
-  .detail-head{justify-content:center;text-align:center}
-}
-</style>
-</head>
-<body>
-<canvas id="bgCanvas"></canvas>
-
-<header><nav>
-  <div class="logo" onclick="goHome()">✦ Космо<span>педия</span></div>
-  <div class="btns">
-    <button id="sndBtn" onclick="toggleAudio()">🎵 Звук: Выкл</button>
-    <button class="pri" onclick="openSim()">✨ Симулятор звёзд</button>
-    <button onclick="setDlg.showModal()">⚙ Настройки</button>
-  </div>
-</nav></header>
-
-<main class="wrap">
-  <div id="homeView" class="view show">
-    <section class="hero">
-      <div class="hero-box">
-        <div class="tag">Интерактивный фотоатлас Вселенной</div>
-        <h1>Космос ближе,<br>чем <span>кажется.</span></h1>
-        <p style="color:var(--mut);margin:0">25 реальных космических объектов со снимками NASA и ESA: все планеты Солнечной системы, карликовые миры, далёкие экзопланеты, звёзды и галактики.</p>
-      </div>
-      <div class="hero-img-wrap">
-        <img class="hero-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_during_Equinox.jpg?width=600" alt="Сатурн" loading="lazy">
-      </div>
-    </section>
-
-    <div class="bar">
-      <div class="tabs" id="catTabs"></div>
-      <input type="search" id="q" placeholder="Найти планету, звезду, галактику...">
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-
-  <div id="detailView" class="view">
-    <button onclick="goHome()">← Назад к карте знаний</button>
-    <div class="detail-panel">
-      <div class="detail-head">
-        <img id="dImg" class="detail-pic" src="" alt="">
-        <div>
-          <div class="tag" id="dCat"></div>
-          <h2 id="dTitle" style="margin:4px 0;font-size:28px"></h2>
-        </div>
-      </div>
-      <div class="subtabs" id="subTabs"></div>
-      <div class="box" id="dText"></div>
-    </div>
-  </div>
-</main>
-
-<footer>✦ Космопедия · Реальные снимки космоса (NASA / ESA / Wikimedia)</footer>
-
-<dialog id="setDlg">
-  <div class="row"><strong>⚙ Настройки интерфейса</strong><button onclick="setDlg.close()">✕</button></div>
-  <div class="row"><span>Цвет акцента</span><div class="swatches">
-    <button class="sw" style="background:#c4a7ff" onclick="setAcc('#c4a7ff','rgba(196,167,255,0.45)')"></button>
-    <button class="sw" style="background:#7ce0ff" onclick="setAcc('#7ce0ff','rgba(124,224,255,0.45)')"></button>
-    <button class="sw" style="background:#ff9ec7" onclick="setAcc('#ff9ec7','rgba(255,158,199,0.45)')"></button>
-    <button class="sw" style="background:#8affb8" onclick="setAcc('#8affb8','rgba(138,255,184,0.45)')"></button>
-  </div></div>
-  <div class="row"><span>Прозрачность панелей</span><input type="range" min="20" max="85" value="42" oninput="setGlass(this.value)"></div>
-  <div class="row"><span>Скорость звёзд на фоне</span><input type="range" min="0" max="30" value="10" oninput="bgSpeed=this.value/10"></div>
-  <div class="row"><span>Размер текста</span><div>
-    <button onclick="document.documentElement.style.setProperty('--fs','14px')">М</button>
-    <button onclick="document.documentElement.style.setProperty('--fs','16px')">С</button>
-    <button onclick="document.documentElement.style.setProperty('--fs','19px')">Б</button>
-  </div></div>
-  <button class="pri" style="width:100%;margin-top:12px" onclick="setDlg.close();openSim()">✨ Запустить симулятор звёзд</button>
-</dialog>
-
-<div id="sim">
-  <canvas id="simCanvas"></canvas>
-  <div class="sim-hud">
-    <span style="font-size:13px;color:var(--txt)">🔭 Космос в реальном времени · Нажми на любую яркую звезду</span>
-    <button onclick="closeSim()">✕ Выйти</button>
-  </div>
-  <div class="sim-card" id="simCard">
-    <div class="sim-card-head">
-      <img id="sPic" class="sim-card-pic" src="" alt="">
-      <div style="flex:1"><strong id="sName" style="display:block;font-size:18px"></strong><div class="tag" id="sType"></div></div>
-      <button onclick="simCard.style.display='none'">✕</button>
-    </div>
-    <p id="sFact" style="margin:0;font-size:14px;color:var(--txt);line-height:1.6"></p>
-  </div>
-</div>
-
-<script>
-const W="https://commons.wikimedia.org/wiki/Special:FilePath/";
-
-const DB=[
-/* 8 главных планет */
-{t:"Меркурий",c:"Планеты",img:W+"Mercury_in_true_color.jpg?width=600",d:"Самая близкая к Солнцу и самая маленькая планета.",p:["Диаметр: 4 879 км. Год длится всего 88 земных суток.","Поверхность покрыта кратерами, внутри огромное железное ядро.","Изучался аппаратами Маринер-10 и Мессенджер.","На Меркурии перепад температур от -180°C ночью до +430°C днём."]},
-{t:"Венера",c:"Планеты",img:W+"Venus_from_Mariner_10.jpg?width=600",d:"Самая горячая планета с плотной облачной атмосферой.",p:["Температура у поверхности достигает +465°C из-за парникового эффекта.","Атмосфера на 96% состоит из углекислого газа с облаками серной кислоты.","Советские станции Венера первыми передали фото с её поверхности.","Венера вращается вокруг своей оси в обратную сторону, с востока на запад."]},
-{t:"Земля",c:"Планеты",img:W+"The_Blue_Marble.jpg?width=600",d:"Наш дом с океанами, атмосферой и жизнью.",p:["Третья планета от Солнца, 71% поверхности покрыто водой.","Состоит из коры, мантии, жидкого внешнего и твёрдого внутреннего ядра.","Тысячи спутников на орбите следят за климатом и связью.","Магнитное поле Земли защищает всё живое от солнечного ветра."]},
-{t:"Марс",c:"Планеты",img:W+"OSIRIS_Mars_true_color.jpg?width=600",d:"Красная планета с гигантскими вулканами и каньонами.",p:["Сутки длятся 24 часа 39 минут, гравитация в 2,6 раза слабее земной.","Здесь находится гора Олимп высотой 21 км — высочайший вулкан системы.","Марсоходы Curiosity и Perseverance ищут следы древней жизни.","Красный цвет Марсу придаёт ржавчина (оксид железа) в грунте."]},
-{t:"Юпитер",c:"Планеты",img:W+"Jupiter_and_its_shrunken_Great_Red_Spot.jpg?width=600",d:"Крупнейший газовый гигант Солнечной системы.",p:["Масса Юпитера в 2,5 раза больше массы всех остальных планет вместе.","Состоит в основном из водорода и гелия, твёрдой поверхности нет.","Станция Юнона изучает его полярные сияния и мощные штормы.","Большое Красное Пятно — гигантский ураган, бушующий сотни лет."]},
-{t:"Сатурн",c:"Планеты",img:W+"Saturn_during_Equinox.jpg?width=600",d:"Газовый гигант, украшенный системой ледяных колец.",p:["Вторая по размеру планета, плотность меньше плотности воды.","Кольца состоят из миллиардов частиц льда и камня.","Зонд Кассини 13 лет исследовал Сатурн и его спутник Титан.","У Сатурна более 140 открытых спутников — рекорд среди планет."]},
-{t:"Уран",c:"Планеты",img:W+"Uranus2.jpg?width=600",d:"Ледяной гигант, вращающийся на боку.",p:["Температура в атмосфере опускается до -224°C.","Внутри содержит воду, аммиак и метановый лёд.","Мимо Урана пролетал только аппарат Вояджер-2 в 1986 году.","Ось вращения наклонена на 98°, поэтому планета катится по орбите лёжа."]},
-{t:"Нептун",c:"Планеты",img:W+"Neptune_Full.jpg?width=600",d:"Самая далёкая планета с сильнейшими ветрами.",p:["Один оборот вокруг Солнца занимает 165 земных лет.","Тёмно-синий цвет объясняется метаном в верхних слоях атмосферы.","Открыт математически по расчётам раньше, чем его увидели в телескоп.","Ветры на Нептуне разгоняются до 2 100 км/ч — быстрее скорости звука."]},
-
-/* 10 новых планет (карликовые планеты и знаменитые экзопланеты) */
-{t:"Плутон",c:"Карликовые планеты",img:W+"Pluto_in_True_Color_-_High-Res.jpg?width=600",d:"Самый известный мир пояса Койпера с ледяным «сердцем».",p:["Диаметр: 2 376 км. Оборот вокруг Солнца занимает 248 земных лет.","Покрыт азотным и метановым льдом, под которым может скрываться океан.","В 2015 году зонд New Horizons пролетел мимо Плутона и передал чёткие снимки.","На поверхности Плутона есть огромная светлая равнина в форме сердца — область Томбо."]},
-{t:"Церера",c:"Карликовые планеты",img:W+"Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg?width=600",d:"Крупнейший объект в поясе астероидов между Марсом и Юпитером.",p:["Диаметр около 940 км — это треть всей массы пояса астероидов.","Состоит из каменного ядра и толстой ледяной мантии с солями.","Космический аппарат Dawn изучал Цереру с орбиты с 2015 по 2018 год.","В кратере Оккатор обнаружены яркие белые пятна — залежи карбоната натрия."]},
-{t:"Эрида",c:"Карликовые планеты",img:W+"Eris_and_dysnomia2.jpg?width=600",d:"Массивная карликовая планета на дальних рубежах системы.",p:["По массе Эрида даже немного превосходит Плутон, хотя чуть меньше по размеру.","Поверхность покрыта замерзшим метаном и отражает почти весь падающий свет.","Открыта в 2005 году группой Майкла Брауна в обсерватории Паломар.","Именно открытие Эриды заставило астрономов ввести класс карликовых планет."]},
-{t:"Хаумеа",c:"Карликовые планеты",img:W+"Haumea_Hubble.png?width=600",d:"Необычная вытянутая карликовая планета с собственными кольцами.",p:["Из-за сверхбыстрого вращения (сутки длится 3,9 часа) вытянута в форме дыни.","Покрыта кристаллическим водяным льдом и имеет два спутника — Хииаку и Намаку.","Наблюдалась телескопом Хаббл и наземными обсерваториями при покрытии звёзд.","Хаумеа — первый транснептуновый объект, у которого нашли тонкое кольцо."]},
-{t:"Макемаке",c:"Карликовые планеты",img:W+"Makemake_moon_Hubble_image_with_legend_(cropped).jpg?width=600",d:"Ледяной мир пояса Койпера красновато-коричневого оттенка.",p:["Диаметр около 1 430 км, год длится 306 земных лет.","Поверхность покрыта замороженным метаном, этаном и азотом.","В 2016 году телескоп Хаббл обнаружил у Макемаке маленький тёмный спутник MK2.","Температура на поверхности держится около -240°C."]},
-{t:"Kepler-22b",c:"Экзопланеты",img:W+"Kepler22b-artwork.jpg?width=600",d:"Первая экзопланета в зоне обитаемости солнцеподобной звезды.",p:["Находится в 635 световых годах от Земли, радиус в 2,4 раза больше земного.","Учёные предполагают, что планета может быть полностью покрыта глобальным океаном.","Открыта космическим телескопом Кеплер транзитным методом в 2011 году.","Средняя температура на планете при наличии атмосферы оценивается в +22°C."]},
-{t:"TRAPPIST-1e",c:"Экзопланеты",img:W+"TRAPPIST-1e_artist_impression_2018.png?width=600",d:"Каменистая планета размером с Землю в системе из семи миров.",p:["Вращается вокруг красного карлика всего в 40 световых годах от нас.","Имеет каменистый состав и плотность, почти идентичную земной.","Активно исследуется космическим телескопом Джеймс Уэбб (JWST).","Считается одним из главных кандидатов на наличие жидкой воды на поверхности."]},
-{t:"Proxima Centauri b",c:"Экзопланеты",img:W+"Artist%27s_impression_of_Proxima_Centauri_b_shown_hypothetically_as_an_arid_rocky_super-earth.jpg?width=600",d:"Ближайшая к Солнечной системе известная экзопланета.",p:["Расположена всего в 4,24 светового года от Земли у звезды Проксима Центавра.","Масса минимум в 1,07 раза больше земной, год длится всего 11,2 дня.","Открыта в 2016 году с помощью спектрографа HARPS в Чили.","Из-за близости к звезде планета, вероятно, всегда повёрнута к ней одной стороной."]},
-{t:"55 Рака e (Янссен)",c:"Экзопланеты",img:W+"55_Cancri_e_artist_impression.jpg?width=600",d:"Раскалённая суперземля с океанами лавы и углеродными недрами.",p:["Температура на дневной стороне превышает +2 400°C.","Богата углеродом: под высоким давлением его слои могут образовывать алмазы.","Наблюдалась телескопами Спитцер и Джеймс Уэбб для анализа атмосферы.","Год на этой планете длится меньше 18 земных часов."]},
-{t:"HD 189733 b",c:"Экзопланеты",img:W+"HD_189733b.jpg?width=600",d:"Глубоко-синий газовый гигант со стеклянными дождями.",p:["Находится в 64 световых годах от Земли, относится к классу горячих юпитеров.","Синий цвет создают частицы силикатов в атмосфере, рассеивающие синий свет.","Телескоп Хаббл впервые напрямую измерил цвет этой далёкой планеты.","Ветры там дуют со скоростью 8 700 км/ч, разнося расплавленное стекло по горизонтали."]},
-
-/* Спутники, Звёзды, Галактики, Явления */
-{t:"Луна",c:"Спутники",img:W+"FullMoon2010.jpg?width=600",d:"Естественный спутник Земли и ближайший к нам мир.",p:["Расстояние до Земли — около 384 400 км.","Покрыта реголитом, тёмными базальтовыми морями и кратерами.","В 1969 году люди впервые ступили на Луну в рамках миссии Аполлон-11.","Луна всегда повёрнута к Земле одной стороной из-за приливного захвата."]},
-{t:"Титан",c:"Спутники",img:W+"Titan_in_true_color.jpg?width=600",d:"Крупнейший спутник Сатурна с плотной атмосферой и озёрами метана.",p:["Больше планеты Меркурий и единственный спутник с густой атмосферой.","На поверхности текут реки и плещутся моря из жидкого метана и этана.","В 2005 году зонд Гюйгенс совершил мягкую посадку на поверхность Титана.","Под ледяной корой Титана скрывается огромный океан жидкой воды."]},
-{t:"Солнце",c:"Звёзды",img:W+"The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg?width=600",d:"Наша родная звезда, дающая свет и тепло.",p:["Содержит 99,86% всей массы Солнечной системы.","В ядре водород превращается в гелий при температуре 15 млн градусов.","Космический зонд Паркер подлетает к короне Солнца на рекордное расстояние.","Свет от Солнца долетает до Земли за 8 минут 20 секунд."]},
-{t:"Нейтронные звёзды",c:"Звёзды",img:W+"Crab_Nebula.jpg?width=600",d:"Сверхплотные ядра взорвавшихся массивных звёзд.",p:["При диаметре около 20 км они тяжелее Солнца.","Состоят почти целиком из плотно упакованных нейтронов.","Пульсары посылают радиоимпульсы со строгой точностью.","Чайная ложка вещества нейтронной звезды весит около миллиарда тонн."]},
-{t:"Млечный Путь",c:"Галактики",img:W+"Milky_Way_Arch.jpg?width=600",d:"Наша спиральная галактика с сотнями миллиардов звёзд.",p:["Диаметр диска составляет около 100 000 световых лет.","Солнечная система находится в рукаве Ориона.","Телескоп Gaia строит точную 3D-карту звёзд нашей галактики.","В центре Млечного Пути скрывается чёрная дыра Стрелец A*."]},
-{t:"Андромеда",c:"Галактики",img:W+"Andromeda_Galaxy_(with_h-alpha).jpg?width=600",d:"Ближайшая к нам крупная спиральная галактика.",p:["Находится на расстоянии 2,5 миллиона световых лет от Земли.","Содержит около триллиона звёзд — больше, чем Млечный Путь.","Самый далёкий объект, видимый на тёмном небе невооружённым глазом.","Через 4–5 миллиардов лет Андромеда столкнётся с Млечным Путём."]},
-{t:"Чёрные дыры",c:"Явления",img:W+"Black_hole_-_Messier_87_crop_max_res.jpg?width=600",d:"Области с гравитацией, не выпускающей даже свет.",p:["Граница невозврата называется горизонтом событий.","Образуются при коллапсе гигантских звёзд или в центрах галактик.","В 2019 году телескоп EHT получил первый снимок тени чёрной дыры.","Вблизи чёрной дыры время для внешнего наблюдателя замедляется."]},
-{t:"Туманности",c:"Явления",img:W+"Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?width=600",d:"Гигантские облака межзвёздного газа и пыли.",p:["Именно в плотных туманностях рождаются новые звёзды и планеты.","Светятся за счёт излучения соседних горячих звёзд.","Телескоп Джеймс Уэбб делает детальнейшие инфракрасные фото туманностей.","Туманность Ориона можно рассмотреть даже в обычный бинокль."]}
-];
-
-const SIM_STARS=[
-{n:"Сириус",t:"Белая звезда · 8,6 св. лет",color:"#b8e8ff",r:7,y:0.18,spd:0.045,img:W+"Sirius_A_and_B_Hubble_photo.jpg?width=200",f:"Самая яркая звезда ночного неба, в 25 раз светимее Солнца. На самом деле это двойная система из Сириуса А и белого карлика Сириуса Б."},
-{n:"Бетельгейзе",t:"Красный сверхгигант · 550 св. лет",color:"#ff7a45",r:11,y:0.30,spd:0.030,img:W+"Betelgeuse_captured_by_ALMA.jpg?width=200",f:"Если поместить Бетельгейзе на место Солнца, её поверхность поглотит орбиты Меркурия, Венеры, Земли, Марса и даже Юпитера."},
-{n:"Полярная звезда",t:"Жёлтый сверхгигант · 433 св. года",color:"#ffe89e",r:6.5,y:0.43,spd:0.038,img:W+"Polaris_alpha_ursae_minoris.jpg?width=200",f:"Указывает почти точно на север, так как находится рядом с северным полюсом мира Земли. Это цефеида — пульсирующая переменная звезда."},
-{n:"Проксима Центавра",t:"Красный карлик · 4,24 св. года",color:"#ff5252",r:5.5,y:0.56,spd:0.052,img:W+"New_shot_of_Proxima_Centauri,_our_nearest_neighbour.jpg?width=200",f:"Ближайшая к Солнечной системе звезда. Она в 7 раз меньше Солнца и не видна невооружённым глазом, но вокруг неё вращается планета Проксима b."},
-{n:"Ригель",t:"Голубой сверхгигант · 860 св. лет",color:"#7ab8ff",r:9.5,y:0.69,spd:0.034,img:W+"Rigel_and_the_Witch_Head_nebula.jpg?width=200",f:"Светит примерно в 120 000 раз ярче нашего Солнца. Температура её поверхности превышает 12 000 градусов."},
-{n:"Вега",t:"Бело-голубая звезда · 25 св. лет",color:"#dcf2ff",r:6.5,y:0.81,spd:0.048,img:W+"Vega_Spitzer.jpg?width=200",f:"Одна из самых изученных звёзд после Солнца. Около 14 000 лет назад именно Вега служила Полярной звездой для жителей Земли."}
-];
-
-const CATS=["Все","Планеты","Карликовые планеты","Экзопланеты","Спутники","Звёзды","Галактики","Явления"];
-const TABS=["1. Обзор и цифры","2. Строение","3. Исследования","4. Интересные факты"];
-let curCat="Все",curItem=null,curTab=0,actx=null,playing=false,bgSpeed=1.0;
-
-CATS.forEach(c=>{
-  const b=document.createElement("button");
-  b.textContent=c;
-  if(c===curCat)b.className="act";
-  b.onclick=()=>{curCat=c;[...catTabs.children].forEach(x=>x.classList.toggle("act",x===b));render()};
-  catTabs.append(b);
-});
-
-function render(){
-  const s=q.value.toLowerCase();
-  grid.innerHTML="";
-  DB.filter(x=>(curCat==="Все"||x.c===curCat)&&(x.t+x.d+x.c).toLowerCase().includes(s)).forEach(x=>{
-    const el=document.createElement("div");
-    el.className="card";
-    el.innerHTML=`<img class="card-pic" src="${x.img}" alt="${x.t}" loading="lazy"><div class="card-body"><div class="tag">${x.c}</div><h3>${x.t}</h3><p>${x.d}</p><button class="pri">Изучить ↗</button></div>`;
-    el.onclick=()=>openDetail(x);
-    grid.append(el);
-  });
-}
-
-function openDetail(x){
-  curItem=x;curTab=0;
-  homeView.classList.remove("show");
-  detailView.classList.add("show");
-  dImg.src=x.img;dImg.alt=x.t;dCat.textContent=x.c;dTitle.textContent=x.t;
-  renderTabs();
-  window.scrollTo(0,0);
-}
-
-function renderTabs(){
-  subTabs.innerHTML="";
-  TABS.forEach((name,idx)=>{
-    const b=document.createElement("button");
-    b.textContent=name;
-    if(idx===curTab)b.className="act";
-    b.onclick=()=>{curTab=idx;renderTabs()};
-    subTabs.append(b);
-  });
-  dText.textContent=curItem.p[curTab];
-}
-
-function goHome(){detailView.classList.remove("show");homeView.classList.add("show")}
-function setAcc(c,glow){
-  document.documentElement.style.setProperty("--acc",c);
-  document.documentElement.style.setProperty("--acc-glow",glow);
-}
-function setGlass(val){
-  const alpha=(val/100).toFixed(2);
-  document.documentElement.style.setProperty("--glass",`rgba(36, 24, 68, ${alpha})`);
-}
-q.oninput=render;
-render();
-
-/* Фоновые летающие звёзды на главном экране */
-const bgC=document.getElementById("bgCanvas"),bgCtx=bgC.getContext("2d");
-let bgStarsArr=[];
-function initBgStars(){
-  bgC.width=window.innerWidth;
-  bgC.height=window.innerHeight;
-  bgStarsArr=Array.from({length:130},()=>({
-    x:Math.random()*bgC.width,
-    y:Math.random()*bgC.height,
-    r:Math.random()*1.7+0.4,
-    vx:(Math.random()*0.35+0.08),
-    vy:(Math.random()-0.5)*0.08,
-    a:Math.random()*0.7+0.3,
-    hue:Math.random()>0.6?265:220
-  }));
-}
-function drawBgStars(){
-  bgCtx.clearRect(0,0,bgC.width,bgC.height);
-  bgStarsArr.forEach(s=>{
-    s.x+=s.vx*bgSpeed;
-    s.y+=s.vy*bgSpeed;
-    if(s.x>bgC.width)s.x=0;
-    if(s.y<0)s.y=bgC.height;
-    if(s.y>bgC.height)s.y=0;
-    bgCtx.beginPath();
-    bgCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    bgCtx.fillStyle=`hsla(${s.hue}, 90%, 88%, ${s.a})`;
-    bgCtx.fill();
-  });
-  requestAnimationFrame(drawBgStars);
-}
-window.addEventListener("resize",()=>{initBgStars();if(simActive)resizeSim()});
-initBgStars();
-drawBgStars();
-
-/* Космическая мелодия (Web Audio API) */
-function toggleAudio(){
-  if(!actx){
-    actx=new(window.AudioContext||window.webkitAudioContext)();
-    [110,164.81,220,261.63,329.63].forEach((f,i)=>{
-      const o=actx.createOscillator(),g=actx.createGain();
-      o.type=i%2?"sine":"triangle";
-      o.frequency.value=f;
-      g.gain.value=0.012;
-      o.connect(g);
-      g.connect(actx.destination);
-      o.start();
-    });
-  }
-  playing=!playing;
-  playing?actx.resume():actx.suspend();
-  sndBtn.textContent=playing?"🎵 Звук: Вкл":"🎵 Звук: Выкл";
-}
-
-/* Реалистичный симулятор звёзд на Canvas */
-const simC=document.getElementById("simCanvas"),sCtx=simC.getContext("2d");
-let simActive=false,deepStars=[],shootingStars=[],interactiveStars=[],simPlanets=[];
-
-function loadImg(src){const i=new Image();i.src=src;return i}
-const saturnImg=loadImg(W+"Saturn_during_Equinox.jpg?width=400");
-const earthImg=loadImg(W+"The_Blue_Marble.jpg?width=300");
-
-function resizeSim(){
-  simC.width=window.innerWidth;
-  simC.height=window.innerHeight;
-}
-
-function openSim(){
-  sim.classList.add("on");
-  simActive=true;
-  if(!playing)toggleAudio();
-  resizeSim();
-  deepStars=Array.from({length:240},()=>({
-    x:Math.random()*simC.width,
-    y:Math.random()*simC.height,
-    r:Math.random()*1.4+0.3,
-    spd:Math.random()*0.15+0.03,
-    twinkle:Math.random()*Math.PI*2
-  }));
-  interactiveStars=SIM_STARS.map((st,idx)=>({
-    ...st,
-    x:(simC.width/(SIM_STARS.length+1))*(idx+1),
-    py:simC.height*st.y,
-    pulse:idx
-  }));
-  requestAnimationFrame(loopSim);
-}
-
-function drawPlanetCircle(img,cx,cy,radius){
-  if(!img.complete||!img.naturalWidth)return;
-  sCtx.save();
-  sCtx.beginPath();
-  sCtx.arc(cx,cy,radius,0,Math.PI*2);
-  sCtx.clip();
-  sCtx.drawImage(img,cx-radius,cy-radius,radius*2,radius*2);
-  const grad=sCtx.createRadialGradient(cx-radius*0.3,cy-radius*0.3,radius*0.2,cx,cy,radius);
-  grad.addColorStop(0,"rgba(0,0,0,0)");
-  grad.addColorStop(1,"rgba(0,0,0,0.72)");
-  sCtx.fillStyle=grad;
-  sCtx.fillRect(cx-radius,cy-radius,radius*2,radius*2);
-  sCtx.restore();
-}
-
-function drawRealisticStar(x,y,r,color,pulse,label){
-  const glowR=r*(4.2+Math.sin(pulse)*0.6);
-  const g=sCtx.createRadialGradient(x,y,0,x,y,glowR);
-  g.addColorStop(0,"#ffffff");
-  g.addColorStop(0.25,color);
-  g.addColorStop(1,"rgba(0,0,0,0)");
-  sCtx.fillStyle=g;
-  sCtx.beginPath();
-  sCtx.arc(x,y,glowR,0,Math.PI*2);
-  sCtx.fill();
-
-  /* Дифракционные лучи (как на снимках телескопа Хаббл) */
-  sCtx.save();
-  sCtx.strokeStyle=color;
-  sCtx.globalAlpha=0.55;
-  sCtx.lineWidth=1.2;
-  const ray=r*5.5;
-  sCtx.beginPath();
-  sCtx.moveTo(x-ray,y);sCtx.lineTo(x+ray,y);
-  sCtx.moveTo(x,y-ray);sCtx.lineTo(x,y+ray);
-  sCtx.stroke();
-  sCtx.restore();
-
-  sCtx.fillStyle="rgba(240,235,255,0.88)";
-  sCtx.font="600 12px system-ui,sans-serif";
-  sCtx.textAlign="center";
-  sCtx.fillText(label,x,y+r+18);
-}
-
-function loopSim(){
-  if(!simActive)return;
-  const w=simC.width,h=simC.height;
-  const bgGrad=sCtx.createRadialGradient(w*0.3,h*0.2,10,w*0.5,h*0.5,Math.max(w,h));
-  bgGrad.addColorStop(0,"#140b2e");
-  bgGrad.addColorStop(0.5,"#070414");
-  bgGrad.addColorStop(1,"#020106");
-  sCtx.fillStyle=bgGrad;
-  sCtx.fillRect(0,0,w,h);
-
-  /* Далёкие мерцающие звёзды */
-  deepStars.forEach(s=>{
-    s.x+=s.spd;
-    s.twinkle+=0.03;
-    if(s.x>w)s.x=0;
-    const alpha=0.45+Math.sin(s.twinkle)*0.45;
-    sCtx.fillStyle=`rgba(235,230,255,${alpha})`;
-    sCtx.beginPath();
-    sCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    sCtx.fill();
-  });
-
-  /* Реальные планеты на заднем фоне */
-  drawPlanetCircle(saturnImg,w*0.82,h*0.24,Math.min(w,h)*0.11);
-  drawPlanetCircle(earthImg,w*0.16,h*0.76,Math.min(w,h)*0.075);
-
-  /* Редкие падающие метеоры */
-  if(Math.random()<0.008){
-    shootingStars.push({x:Math.random()*w*0.7,y:Math.random()*h*0.4,vx:7,vy:3.5,life:1});
-  }
-  shootingStars.forEach((m,i)=>{
-    m.x+=m.vx;m.y+=m.vy;m.life-=0.025;
-    sCtx.strokeStyle=`rgba(210,195,255,${m.life})`;
-    sCtx.lineWidth=1.5;
-    sCtx.beginPath();
-    sCtx.moveTo(m.x,m.y);
-    sCtx.lineTo(m.x-m.vx*4,m.y-m.vy*4);
-    sCtx.stroke();
-    if(m.life<=0)shootingStars.splice(i,1);
-  });
-
-  /* Интерактивные звёзды на переднем плане */
-  interactiveStars.forEach(st=>{
-    st.x+=st.spd*6;
-    st.pulse+=0.04;
-    if(st.x>w+40)st.x=-40;
-    drawRealisticStar(st.x,st.py,st.r,st.color,st.pulse,st.n);
-  });
-
-  requestAnimationFrame(loopSim);
-}
-
-simC.addEventListener("click",e=>{
-  const rect=simC.getBoundingClientRect();
-  const mx=e.clientX-rect.left,my=e.clientY-rect.top;
-  for(const st of interactiveStars){
-    if(Math.hypot(mx-st.x,my-st.py)<34){
-      sPic.src=st.img;
-      sName.textContent=st.n;
-      sType.textContent=st.t;
-      sFact.textContent=st.f;
-      simCard.style.display="block";
-      break;
-    }
-  }
-});
-
-function closeSim(){simActive=false;sim.classList.remove("on");simCard.style.display="none"}
-</script>
-
-<!-- Yandex.Metrika counter -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Космопедия — Атлас Вселенной</title>
+<meta name="description" content="Интерактивный фотоатлас космоса: планеты, звёзды, галактики и космические миссии.">
+<!-- Яндекс Метрика: сохранён идентификатор счётчика 115869074 -->
 <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115869074', 'ym');
-
-    ym(115869074, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115869074" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-</body>
-</html>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(115869074,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script><noscript><div><img src="https://mc.yandex.ru/watch/115869074" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<style>
+:root{--accent:#a78bfa;--bg:#070914;--panel:rgba(20,24,45,.48);--line:rgba(255,255,255,.19);--blur:30px;--font:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#292052 0,transparent 35%),radial-gradient(ellipse at 90% 30%,#102b50 0,transparent 35%),#070914;color:#f5f5ff;font-family:var(--font);min-height:100vh;overflow-x:hidden}
+body[data-glass="dark"]{--panel:rgba(5,7,15,.88);--blur:12px}body[data-glass="ice"]{--panel:rgba(205,230,255,.17);--line:rgba(220,245,255,.35);--blur:38px}
+body[data-font="cosmo"]{--font:"Trebuchet MS",sans-serif}body[data-font="book"]{--font:Georgia,serif}body[data-font="tech"]{--font:ui-monospace,monospace}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(16px,4vw,55px);background:rgba(7,9,20,.48);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.brand{font-weight:850;letter-spacing:.04em;font-size:20px}.brand span{color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:14px;padding:10px 14px;transition:.2s}button:hover{border-color:var(--accent);box-shadow:0 0 22px color-mix(in srgb,var(--accent),transparent 65%);transform:translateY(-1px)}
+main{max-width:1250px;margin:auto;padding:55px 22px 90px}.eyebrow{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font-size:clamp(42px,8vw,82px);line-height:.98;letter-spacing:-.055em;margin:15px 0 20px;max-width:850px}h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 35px color-mix(in srgb,var(--accent),transparent 45%)}
+.lead{max-width:680px;color:#c5c8dc;font-size:17px;line-height:1.7}.toolbar{display:flex;gap:12px;margin:32px 0;flex-wrap:wrap}.toolbar input{flex:1;min-width:220px}
+input,select{background:rgba(255,255,255,.08);border:1px solid var(--line);color:white;border-radius:14px;padding:13px 15px;outline:none}input:focus,select:focus{border-color:var(--accent)}option{background:#171a2b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card,.glass{background:var(--panel);backdrop-filter:blur(var(--blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--blur)) saturate(160%);border:1px solid var(--line);border-radius:24px;overflow:hidden;position:relative;box-shadow:0 18px 55px #0005,inset 0 1px 0 #ffffff25}
+.card:before,.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#ffffff70,transparent 35%,transparent 65%,var(--accent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+.card{cursor:pointer;transition:.25s}.card:hover{transform:translateY(-6px);box-shadow:0 24px 65px #0008,0 0 28px color-mix(in srgb,var(--accent),transparent 82%)}
+.card img{width:100%;height:175px;object-fit:cover;background:#171a2b;display:block}.card .info{padding:16px}.card h3{margin:0 0 7px;font-size:19px}.card p{margin:0;color:#b9bfd4;font-size:13px;line-height:1.5}.tag{display:inline-block;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:18px;background:#02040bcc;backdrop-filter:blur(18px)}.modal.open{display:grid}.dialog{width:min(920px,100%);max-height:92vh;overflow:auto;padding:22px}.close{float:right}.detail-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:20px;align-items:center}.detail-head img{width:100%;height:240px;object-fit:cover;border-radius:18px}.detail-head h2{font-size:clamp(30px,5vw,48px);margin:8px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}.tabs button.active{background:var(--accent);color:#101020;border-color:transparent}.tabtext{color:#d7d9e8;line-height:1.8;font-size:15px;white-space:pre-line;min-height:155px}
+.setting-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.setting-row label{color:#d8daea}.setting-row select{width:100%;margin-top:8px}.swatches{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.swatch{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid #fff8}.foot{margin-top:42px;color:#8f95ad;font-size:12px;text-align:center}
+@media(max-width:650px){header{align-items:flex-start;gap:12px;flex-direction:column}.detail-head{grid-template-columns:1fr}.detail-head img{height:190px}.setting-row{grid-template-columns:1fr}main{padding-top:38px}}
+</style></head>
+<body data-glass="ios" data-font="normal">
+<canvas id="sky"></canvas>
+<header><div class="brand">✦ КОСМО<span>ПЕДИЯ</span></div><div class="actions">
+<button id="musicBtn">♫ Музыка: выкл.</button><button id="starsBtn">✧ Симулятор звёзд</button><button id="settingsBtn">⚙ Настройки</button></div></header>
+<main><div class="eyebrow">Интерактивный фотоатлас Вселенной</div><h1>Космос ближе,<br><em>чем кажется.</em></h1>
+<p class="lead">Путешествие от соседних миров до далёких галактик. Открывай реальные космические снимки, исследуй удивительные объекты и заглядывай в историю освоения космоса.</p>
+<div class="toolbar"><input id="search" placeholder="⌕ Найти планету, звезду, галактику..." aria-label="Поиск"><select id="category"><option value="all">Все категории</option><option>Планеты</option><option>Карликовые планеты</option><option>Спутники</option><option>Экзопланеты</option><option>Звёзды</option><option>Галактики</option><option>Явления</option><option>Команды</option></select></div>
+<div class="grid" id="grid"></div><div class="foot">Снимки: NASA / ESA / Wikimedia Commons · Интерактивная космическая энциклопедия</div></main>
+<div class="modal" id="detail"><div class="dialog glass"><button class="close" data-close="detail">✕</button><div class="detail-head"><div><div class="eyebrow" id="dtag"></div><h2 id="dtitle"></h2><p id="dintro" class="lead"></p></div><img id="dimg" alt="Космический объект"></div><div class="tabs" id="tabs"></div><div class="tabtext" id="tabtext"></div></div></div>
+<div class="modal" id="settings"><div class="dialog glass"><button class="close" data-close="settings">✕</button><div class="eyebrow">Персонализация</div><h2>Настройки интерфейса</h2>
+<div class="setting-row"><label>Цвет акцента<div class="swatches" id="swatches"></div></label><div><label for="glass">Стиль стекла</label><select id="glass"><option value="ios">iOS 27</option><option value="dark">Тёмный</option><option value="ice">Лёд</option></select></div></div>
+<div class="setting-row"><label for="font">Шрифт</label><select id="font"><option value="normal">Обычный</option><option value="cosmo">Космо</option><option value="book">Книжный</option><option value="tech">Техно</option></select></div>
+<div class="setting-row"><label for="speed">Скорость звёзд</label><input id="speed" type="range" min=".2" max="2.5" step=".1" value="1"></div>
+</div></div>
+<div class="modal" id="sim"><div class="dialog glass"><button class="close" data-close="sim">✕</button><div class="eyebrow">Canvas · интерактивный фон</div><h2>Симулятор звёзд</h2><p class="lead">Звёздное поле движется в реальном времени. Измени скорость в настройках и наблюдай за глубиной космоса.</p></div></div>
+<script>
+const objects=[
+["Меркурий","Планеты","Каменный мир, ближайший к Солнцу","Меркурий — самая маленькая планета Солнечной системы и самая близкая к нашей звезде. Его поверхность покрыта древними кратерами, сохранившими следы ранней истории планет. Почти полное отсутствие атмосферы приводит к резким перепадам температуры. Аппарат MESSENGER подробно исследовал этот необычный мир."],
+["Венера","Планеты","Планета плотных облаков и экстремального климата","Венера по размеру близка к Земле, но её условия совершенно иные. Плотная атмосфера из углекислого газа создаёт мощный парниковый эффект. Поверхность скрыта облаками серной кислоты и испытывает огромное давление. Изучение Венеры помогает понять, как меняется климат планет."],
+["Земля","Планеты","Наш общий дом в космосе","Земля — единственный известный мир, на котором существует жизнь. Жидкая вода, защитная атмосфера и магнитное поле делают её уникальной планетой. Океаны и континенты постоянно меняются под действием природных процессов. Наблюдения из космоса помогают изучать климат и беречь нашу планету."],
+["Марс","Планеты","Красная планета и цель будущих исследований","Марс известен красноватым оттенком, который придаёт поверхности оксид железа. На нём есть вулканы, каньоны, древние русла и полярные ледяные шапки. Роботы-роверы исследуют минералы и историю воды на планете. Марс остаётся одним из главных направлений планетологии."],
+["Юпитер","Планеты","Газовый гигант с гигантскими штормами","Юпитер — крупнейшая планета Солнечной системы. Его атмосфера состоит преимущественно из водорода и гелия, а полосы облаков формируют сложную погодную картину. Большое Красное Пятно представляет собой долговечный атмосферный вихрь. У Юпитера множество спутников, среди которых есть целые океанические миры."],
+["Сатурн","Планеты","Мир величественных ледяных колец","Сатурн — газовый гигант, знаменитый своей системой ярких колец. Кольца состоят из бесчисленных частиц льда и камня, движущихся вокруг планеты. Его спутник Титан обладает плотной атмосферой, а Энцелад выбрасывает водяные струи. Миссия Cassini раскрыла множество секретов этой системы."],
+["Уран","Планеты","Ледяной гигант, вращающийся почти на боку","Уран относится к ледяным гигантам и имеет голубовато-зелёный цвет из-за метана в атмосфере. Его ось вращения сильно наклонена, поэтому сезоны здесь необычайно продолжительны. В атмосфере наблюдаются облака и мощные ветры. Единственный близкий пролёт выполнил аппарат Voyager 2."],
+["Нептун","Планеты","Далёкий мир быстрых ветров","Нептун — самая далёкая от Солнца планета среди восьми известных планет. Его насыщенный синий оттенок связан с составом атмосферы и особенностями поглощения света. Ветры в атмосфере достигают огромных скоростей. Спутник Тритон, вероятно, был захвачен гравитацией планеты."],
+["Плутон","Карликовые планеты","Ледяной карликовый мир пояса Койпера","Плутон находится в поясе Койпера за орбитой Нептуна. Его поверхность состоит из разнообразных льдов, а знаменитое светлое образование напоминает сердце. Аппарат New Horizons впервые показал сложный рельеф этого далёкого тела. У Плутона есть пять известных спутников."],
+["Церера","Карликовые планеты","Крупнейшее тело главного пояса астероидов","Церера расположена между орбитами Марса и Юпитера и является карликовой планетой. Её поверхность содержит водосодержащие минералы и яркие солевые отложения в кратерах. Миссия Dawn изучала её с орбиты, открыв сложную геологическую историю. Церера помогает исследовать ранние этапы формирования планет."],
+["Эрида","Карликовые планеты","Один из крупнейших известных карликовых миров","Эрида — далёкий объект рассеянного диска за Нептуном. Её открытие стало одним из событий, приведших к пересмотру определения планеты. Поверхность покрыта летучими льдами, отражающими значительную часть солнечного света. У Эриды известен спутник Дисномия."],
+["Хаумеа","Карликовые планеты","Вытянутый мир с необычным вращением","Хаумеа вращается очень быстро, из-за чего приобрела вытянутую форму. Она расположена в поясе Койпера и имеет систему колец и два известных спутника. Поверхность богата кристаллическим водяным льдом. Этот объект показывает, насколько разнообразными могут быть малые тела Солнечной системы."],
+["Макемаке","Карликовые планеты","Холодный объект за орбитой Нептуна","Макемаке — яркий карликовый мир пояса Койпера. Его поверхность покрыта метановыми и другими летучими льдами. Из-за огромного расстояния наблюдать его непросто, поэтому важную роль играют телескопические измерения. У Макемаке обнаружен небольшой спутник."],
+["Луна","Спутники","Ближайший к Земле естественный спутник","Луна влияет на приливы и стабилизирует наклон земной оси. Её поверхность хранит кратеры, лавовые равнины и следы древней вулканической активности. Люди впервые высадились на Луне в рамках программы Apollo. Новые миссии исследуют полярные области и запасы водяного льда."],
+["Титан","Спутники","Спутник Сатурна с реками и озёрами метана","Титан — единственный спутник с плотной атмосферой, состоящей главным образом из азота. На его поверхности существуют реки, озёра и моря из жидких углеводородов. Погодный цикл включает облака и осадки, но при очень низких температурах. Миссия Dragonfly должна исследовать его химическую среду."],
+["Европа","Спутники","Ледяной спутник с возможным подповерхностным океаном","Европа обращается вокруг Юпитера и покрыта сравнительно гладкой ледяной корой. Подо льдом, вероятно, находится глобальный солёный океан. Приливное взаимодействие с Юпитером может поддерживать внутреннее тепло. Миссии Europa Clipper и JUICE изучают перспективы этого океанического мира."],
+["Энцелад","Спутники","Ледяной спутник, выбрасывающий водяные струи","Энцелад — небольшой спутник Сатурна с яркой ледяной поверхностью. Из трещин в районе южного полюса вырываются струи водяного пара и частиц льда. Данные Cassini указывают на существование подповерхностного океана. В выбросах обнаружены вещества, важные для изучения потенциальной обитаемости."],
+["Проксима Центавра b","Экзопланеты","Ближайший известный кандидат в землеподобные миры","Проксима Центавра b обращается вокруг ближайшей к Солнцу звезды. Планета находится на расстоянии чуть более четырёх световых лет от Земли. Её орбита проходит в области, где при подходящей атмосфере могла бы существовать жидкая вода. Условия на поверхности пока остаются неизвестными."],
+["TRAPPIST-1e","Экзопланеты","Каменистый мир в системе семи планет","TRAPPIST-1 — холодная красная карликовая звезда с несколькими планетами земного размера. TRAPPIST-1e считается одним из интересных объектов для изучения атмосфер. Все планеты системы обращаются очень близко к своей звезде. Телескопы исследуют, какие газы могут присутствовать в их атмосферах."],
+["Kepler-186f","Экзопланеты","Одна из первых открытых планет земного размера в обитаемой зоне","Kepler-186f обращается вокруг красного карлика на расстоянии сотен световых лет. Её размер близок к земному, а орбита проходит в так называемой обитаемой зоне. Это не доказывает наличие жизни или океанов. Открытие стало важным шагом в поиске планет за пределами Солнечной системы."],
+["Сириус","Звёзды","Самая яркая звезда ночного неба","Сириус находится в созвездии Большого Пса и является ближайшей к Солнцу яркой звездой. На самом деле это двойная система из Сириуса A и белого карлика Сириуса B. Их движение позволяет изучать эволюцию звёзд разных масс. Яркость Сириуса сделала его заметным объектом многих культур."],
+["Бетельгейзе","Звёзды","Красный сверхгигант в созвездии Ориона","Бетельгейзе — массивная звезда на позднем этапе эволюции. Её размеры настолько велики, что при помещении на место Солнца внешние слои могли бы достичь орбит внутренних планет. Звезда заметно меняет яркость и размер видимого диска. Астрономы наблюдают её, чтобы лучше понять жизнь массивных звёзд."],
+["Туманность Ориона","Галактики","Звёздная колыбель в созвездии Ориона","Туманность Ориона — огромная область газа и пыли, где формируются новые звёзды. Её можно увидеть невооружённым глазом при тёмном небе. Молодые горячие звёзды освещают окружающее вещество и создают яркое свечение. Наблюдения в инфракрасном диапазоне позволяют заглянуть сквозь пылевые облака."],
+["Галактика Андромеды","Галактики","Ближайшая крупная спиральная галактика","Галактика Андромеды — большой звёздный остров, расположенный примерно в 2,5 миллиона световых лет от нас. В ней находятся сотни миллиардов звёзд, газовые облака и пылевые полосы. Вместе с Млечным Путём она входит в Местную группу галактик. В далёком будущем эти две галактики будут взаимодействовать и объединяться."],
+["Млечный Путь","Галактики","Галактика, в которой находится Солнечная система","Млечный Путь — спиральная галактика с перемычкой и множеством рукавов. Солнце расположено далеко от её центра, в области рукава Ориона. В центре галактики находится сверхмассивная чёрная дыра Стрелец A*. Ночное светлое полотно — это вид её звёздного диска изнутри."],
+["Солнечное затмение","Явления","Редкое выравнивание Солнца, Луны и Земли","Солнечное затмение происходит, когда Луна проходит между Землёй и Солнцем. При полном затмении лунный диск закрывает яркую фотосферу, и становится видна солнечная корона. Полоса полной фазы проходит лишь по небольшой части земной поверхности. Наблюдать Солнце безопасно только со специальной защитой для глаз."],
+["Полярное сияние","Явления","Свечение атмосферы под воздействием солнечного ветра","Полярные сияния возникают, когда заряженные частицы взаимодействуют с магнитосферой и верхними слоями атмосферы Земли. Разные газы излучают свет различных оттенков. Чаще всего явление наблюдается в высоких широтах. Космическая погода влияет на интенсивность и распространение сияний."],
+["Роскосмос","Команды","Российская государственная космическая корпорация","Роскосмос координирует российские космические программы и развитие ракетно-космической отрасли. В сферу деятельности входят пилотируемые полёты, спутниковые системы и научные миссии. Россия участвует в эксплуатации Международной космической станции. История организации связана с ключевыми событиями мировой космонавтики."],
+["NASA","Команды","Национальное управление США по аэронавтике и исследованию космоса","NASA — американское космическое агентство, основанное в 1958 году. Оно проводит научные исследования Земли, Солнечной системы и далёкой Вселенной. Среди известных программ — Apollo, Voyager, Hubble, James Webb и Artemis. Агентство сотрудничает с научными организациями и космическими партнёрами разных стран."],
+["SpaceX","Команды","Частная аэрокосмическая компания","SpaceX разрабатывает ракеты-носители и космические корабли. Компания создала семейство Falcon и пилотируемый корабль Crew Dragon. Многоразовые первые ступени ракет позволяют возвращать часть оборудования после запуска. SpaceX также развивает систему Starship и спутниковую сеть связи."]
+];
+const accents=[["Фиолетовый","#a78bfa"],["Голубой","#5bd6ff"],["Розовый неон","#ff5fc8"],["Изумрудный","#35e0a1"],["Золотой","#f6c85f"],["Коралловый","#ff806f"],["Белый","#f2f4ff"]];
+const tabNames=["Обзор","Особенности","Исследования","Интересные факты"];
+function makeTabs(o){let [name,cat,intro,fact]=o;return [
+`${intro}. ${fact} Этот объект помогает учёным лучше понять происхождение и развитие космических тел. Его изучение объединяет наблюдения телескопов, математические модели и данные автоматических станций.`,
+`Главная особенность объекта — сочетание физических условий, которые отличают его от других миров. Научные наблюдения помогают измерять состав, температуру, структуру и движение. Даже небольшие детали снимков могут рассказать о процессах, происходивших миллионы или миллиарды лет назад. Новые данные регулярно уточняют прежние представления.`,
+`Исследования ведутся с помощью наземных обсерваторий, космических телескопов и межпланетных аппаратов. Каждый метод даёт собственный тип информации: изображения показывают форму, спектры раскрывают химический состав, а измерения движения помогают определить массу. Результаты сравнивают с компьютерными моделями. Так постепенно складывается целостная картина.`,
+`Наблюдать этот объект интересно не только профессиональным астрономам: он помогает представить масштаб и разнообразие Вселенной. Научные открытия вокруг него часто меняют представления о том, как устроены планетные системы. При этом многие вопросы остаются открытыми. Именно поэтому дальнейшие наблюдения так важны.`] }
+const grid=document.getElementById('grid');let selected=0;
+function render(){let q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value;grid.innerHTML='';objects.forEach((o,i)=>{if((c==='all'||o[1]===c)&&o.join(' ').toLowerCase().includes(q)){let el=document.createElement('article');el.className='card';el.innerHTML=`<img loading="lazy" alt="${o[0]}" src=""><div class="info"><span class="tag">${o[1]}</span><h3>${o[0]}</h3><p>${o[2]}</p></div>`;el.onclick=()=>openDetail(i);grid.append(el);loadImage(o[0],el.querySelector('img'));}})}
+async function loadImage(query,img){try{let res=await fetch('https://images-api.nasa.gov/search?q='+encodeURIComponent(query)+'&media_type=image&page_size=8');let data=await res.json();let item=data.collection.items.find(x=>x.links&&x.links[0]&&x.data&&x.data[0].media_type==='image');if(item)img.src=item.links[0].href;else img.src='https://images-assets.nasa.gov/image/PIA00452/PIA00452~orig.jpg';}catch(e){img.alt='Изображение NASA недоступно — проверь подключение';}}
+function openDetail(i){selected=i;let o=objects[i];document.getElementById('dtitle').textContent=o[0];document.getElementById('dtag').textContent=o[1];document.getElementById('dintro').textContent=o[2];document.getElementById('dimg').src='';loadImage(o[0],document.getElementById('dimg'));let tabs=document.getElementById('tabs');tabs.innerHTML='';tabNames.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>showTab(j);tabs.append(b)});showTab(0);document.getElementById('detail').classList.add('open')}
+function showTab(j){document.querySelectorAll('#tabs button').forEach((b,i)=>b.classList.toggle('active',i===j));document.getElementById('tabtext').textContent=makeTabs(objects[selected])[j]}
+document.getElementById('search').addEventListener('input',render);document.getElementById('category').addEventListener('change',render);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).classList.remove('open'));
+document.getElementById('settingsBtn').onclick=()=>document.getElementById('settings').classList.add('open');
+document.getElementById('starsBtn').onclick=()=>document.getElementById('sim').classList.add('open');
+document.getElementById('glass').onchange=e=>document.body.dataset.glass=e.target.value;
+document.getElementById('font').onchange=e=>document.body.dataset.font=e.target.value;
+document.getElementById('swatches').innerHTML=accents.map(([n,v])=>`<button class="swatch" title="${n}" aria-label="${n}" style="background:${v}" data-color="${v}"></button>`).join('');
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>document.documentElement.style.setProperty('--accent',b.dataset.color));
+document.getElementById('speed').oninput=e=>speed=+e.target.value;
+let audioCtx=null,osc=null,gain=null,music=false;
+document.getElementById('musicBtn').onclick=()=>{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=110;gain.gain.value=0;osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}if(audioCtx.state==='suspended')audioCtx.resume();music=!music;gain.gain.setTargetAtTime(music?.025:0,audioCtx.currentTime,.5);document.getElementById('musicBtn').textContent=music?'♫ Музыка: вкл.':'♫ Музыка: выкл.'};
+let canvas=document.getElementById('sky'),ctx=canvas.getContext('2d'),stars=[],speed=1;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(260,Math.floor(innerWidth*innerHeight/4500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,v:Math.random()*.35+.08,a:Math.random()*.65+.2}))}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);for(let s of stars){s.y+=s.v*speed;if(s.y>innerHeight){s.y=0;s.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(220,230,255,${s.a})`;ctx.shadowBlur=8;ctx.shadowColor=getComputedStyle(document.documentElement).getPropertyValue('--accent');ctx.fill()}requestAnimationFrame(animate)}
+addEventListener('resize',resize);resize();animate();render();
+</script></body></html>
