@@ -29,18 +29,38 @@ footer{padding:35px;text-align:center;color:var(--muted);border-top:1px solid va
 @media(max-width:760px){.topbar{gap:9px;flex-wrap:wrap}.rank-chip{order:0;max-width:100%;padding:6px 9px}.brand{order:1}.nav{order:2;width:100%;justify-content:flex-start}.quiz-levels{grid-template-columns:1fr}.rank-sub{font-size:9px}}
 
 
-/* SpaceBook 2.0: sound, fictional winter worlds, community ideas */
-.detail-audio-row{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:12px 0 16px;flex-wrap:wrap}
-.sound-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;border:1px solid var(--accent);background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 23%,transparent),#ffffff0b);box-shadow:0 0 18px var(--glow);font-weight:750}
-.sound-btn.playing{background:var(--accent);color:#090914}
-.sound-note{font-size:12px;color:var(--muted)}
-.fictional-label{display:inline-block;margin:0 0 12px;padding:6px 10px;border-radius:999px;color:#b9e8ff;border:1px solid #78cfff88;background:#58baff18;font-size:12px;font-weight:700}
-.ideas-section{padding:42px clamp(18px,5vw,70px)}.ideas-panel{border-radius:24px;padding:clamp(18px,4vw,30px);overflow:hidden}.ideas-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.ideas-head h2{margin:6px 0 10px;font-size:clamp(26px,4vw,40px)}.ideas-frame{margin-top:20px;min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b0e20}.ideas-frame iframe{display:block;width:100%;height:520px;border:0;background:#0b0e20}.ideas-help{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0}
-@media(max-width:600px){.detail-audio-row{align-items:flex-start}.sound-btn{width:100%;justify-content:center}.ideas-frame iframe{height:560px}}
+/* ===== SPACEBOOK · NEW YEAR EDITION ===== */
+body{background:radial-gradient(ellipse at 50% -20%,#19345b 0,#091329 42%,#030711 100%)}
+body>header,body>main,body>footer,body>aside.settings{position:relative;z-index:1}
+.topbar{background:rgba(5,14,30,.78);border-bottom-color:#b7dfff44}
+.brand span{color:#8ee9ff;text-shadow:0 0 16px #36cfff}
+.eyebrow{color:#8deaff}
+#holidaySky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.holiday-tree{position:absolute;top:-12vh;left:var(--left);font-size:var(--size);opacity:.88;filter:drop-shadow(0 0 9px #8eeaff88);animation:treeFlight var(--duration) linear var(--delay) infinite;will-change:transform}
+@keyframes treeFlight{0%{transform:translate3d(0,-12vh,0) rotate(-12deg);opacity:0}8%{opacity:.9}50%{transform:translate3d(var(--drift),55vh,0) rotate(15deg)}92%{opacity:.9}100%{transform:translate3d(calc(var(--drift) * -0.5),115vh,0) rotate(32deg);opacity:0}}
+/* Tiny multicolour garlands on navigation, tabs and object cards */
+.nav .btn,.tabs .tab,.object{position:relative}
+.nav .btn::after,.tabs .tab::after,.object::after{content:"";position:absolute;z-index:5;pointer-events:none;left:8px;right:8px;top:-3px;height:13px;border-top:2px solid #e8d18c;border-radius:50%;background:radial-gradient(circle at 5% 72%,#ff4e69 0 3px,transparent 4px),radial-gradient(circle at 18% 28%,#48e7ff 0 3px,transparent 4px),radial-gradient(circle at 32% 75%,#ffe45c 0 3px,transparent 4px),radial-gradient(circle at 47% 25%,#74ff9b 0 3px,transparent 4px),radial-gradient(circle at 63% 74%,#c68bff 0 3px,transparent 4px),radial-gradient(circle at 79% 28%,#ff8b45 0 3px,transparent 4px),radial-gradient(circle at 95% 72%,#ff5db1 0 3px,transparent 4px);filter:drop-shadow(0 0 4px #ffe58a);animation:garlandBlink 1.15s steps(2,end) infinite alternate}
+.nav .btn:nth-child(2)::after,.tabs .tab:nth-child(2)::after{animation-delay:.3s}.nav .btn:nth-child(3)::after,.tabs .tab:nth-child(3)::after{animation-delay:.6s}
+.object::after{top:0;left:10px;right:10px;height:17px;border-top-width:2px;opacity:.95}
+@keyframes garlandBlink{0%{opacity:.38;filter:brightness(.7) drop-shadow(0 0 2px #fff)}100%{opacity:1;filter:brightness(1.5) drop-shadow(0 0 7px #fff)}}
+#holidayMusic{position:fixed;right:15px;bottom:15px;z-index:55;border:1px solid #8eeaff88;border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,#102d4beF,#311d50ed);color:#fff;font-weight:750;box-shadow:0 0 22px #46caff55;backdrop-filter:blur(12px)}
+#holidayMusic:active{transform:scale(.97)}
+#holidayPlayer{position:fixed;right:15px;bottom:70px;z-index:56;width:min(340px,calc(100vw - 30px));padding:10px;border:1px solid #8eeaff88;border-radius:18px;background:#071326f2;box-shadow:0 12px 40px #0009;display:none}
+#holidayPlayer.show{display:block}#holidayPlayer iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}#holidayPlayer p{font-size:12px;color:#c5d9ec;margin:7px 3px 2px;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.holiday-tree,.nav .btn::after,.tabs .tab::after,.object::after{animation:none!important}}
+@media(max-width:600px){#holidayMusic{right:10px;bottom:10px;padding:10px 13px;font-size:13px}.holiday-tree{font-size:var(--size)}}
+
 </style>
 </head>
 <body data-glass="ios" data-font="normal">
-<header class="topbar"><div class="rank-chip" id="rankChip" style="--rank-color:#a78bfa" title="Твой космический ранг"><div class="rank-orb"></div><div class="rank-meta"><div class="rank-name" id="rankName">Ученик астронома</div><div class="rank-sub" id="rankSub">Уровень 1 · 0 очков</div><div class="rank-track"><span id="rankFill"></span></div></div></div><div class="brand">SPACE<span>BOOK</span></div><nav class="nav"><button class="btn" id="simOpen">✦ Симулятор</button><button class="btn" id="quizOpen">✧ Викторины</button><button class="btn" id="settingsOpen">⚙ Настройки</button><a class="btn" href="#ideas" style="text-decoration:none">💡 Идеи</a><a class="btn" href="#catalog" style="text-decoration:none">Каталог</a></nav></header>
+<div id="holidaySky" aria-hidden="true"></div>
+<button id="holidayMusic" type="button" aria-expanded="false">🎵 Last Christmas</button>
+<div id="holidayPlayer" role="region" aria-label="Музыкальный плеер Last Christmas">
+  <iframe id="holidayVideo" title="WHAM! — Last Christmas" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p>Официальный видеоклип WHAM! · воспроизведение запускается по нажатию. Чтобы выключить музыку, нажми кнопку ещё раз.</p>
+</div>
+<header class="topbar"><div class="rank-chip" id="rankChip" style="--rank-color:#a78bfa" title="Твой космический ранг"><div class="rank-orb"></div><div class="rank-meta"><div class="rank-name" id="rankName">Ученик астронома</div><div class="rank-sub" id="rankSub">Уровень 1 · 0 очков</div><div class="rank-track"><span id="rankFill"></span></div></div></div><div class="brand">SPACE<span>BOOK</span></div><nav class="nav"><button class="btn" id="simOpen">✦ Симулятор</button><button class="btn" id="quizOpen">✧ Викторины</button><button class="btn" id="settingsOpen">⚙ Настройки</button><a class="btn" href="#catalog" style="text-decoration:none">🎄 Новый год</a><a class="btn" href="#catalog" style="text-decoration:none">Каталог</a></nav></header>
 <aside class="settings glass" id="settings">
 <h3 style="margin:0 0 12px">Настройки SpaceBook</h3>
 <div class="setting-group"><strong>Цвет акцента</strong><div class="swatches">
@@ -51,10 +71,9 @@ footer{padding:35px;text-align:center;color:var(--muted);border-top:1px solid va
 <main>
 <section class="hero"><div class="stars-bg"></div><div class="hero-copy"><div class="eyebrow">Исследуй бесконечность</div><h1>Космос<br><span style="color:var(--accent)">ближе, чем</span><br>кажется.</h1><p>Путешествуй по планетам, звёздам и галактикам. Открывай удивительные факты и исследуй космическое пространство в интерактивном симуляторе.</p><div class="hero-actions"><button class="btn primary" id="heroSim">Открыть симулятор ✦</button><a class="btn" href="#catalog" style="text-decoration:none">Исследовать объекты ↓</a></div></div><div class="saturn-stage"><div class="saturn" title="Сатурн"></div></div></section>
 <section class="section"><div class="sim-intro glass"><div><div class="eyebrow">Живой космос</div><h3>Симулятор звёзд</h3><p>Открой отдельное окно с космическим пространством. Нажимай на светящиеся звёзды — Сириус, Вегу, Бетельгейзе и другие — чтобы узнать о них.</p></div><button class="btn primary" id="simOpen2">Запустить симулятор</button></div></section>
-<section class="section" id="catalog"><div class="section-head"><div><div class="eyebrow">Космическая энциклопедия</div><h2>Каталог объектов</h2><div class="muted" id="catalogCount">36 объектов для исследования</div></div><div class="controls"><input class="search" id="search" placeholder="Найти объект..."><select class="search" id="category"><option value="all">Все категории</option><option>Планеты</option><option>Карликовые планеты</option><option>Спутники</option><option>Экзопланеты</option><option>Звёзды</option><option>Галактики</option><option>Явления</option><option>Организации</option><option>Новогодние объекты</option></select></div></div><div class="grid" id="objectGrid"></div></section>
-<section class="ideas-section" id="ideas"><div class="ideas-panel glass"><div class="ideas-head"><div><div class="eyebrow">SPACEBOOK / COMMUNITY</div><h2>💡 Предложи идею</h2><p class="muted" style="max-width:680px;line-height:1.65;margin:0">Есть идея для нового объекта, функции или улучшения? Оставь сообщение — предложения смогут увидеть другие посетители.</p></div><span class="tag">Доска идей сообщества</span></div><div class="ideas-frame"><script src="https://utteranc.es/client.js" repo="spaceman404/SpaceBook" issue-term="SpaceBook — идеи и предложения" label="ideas" theme="github-dark" crossorigin="anonymous" async></script></div><p class="ideas-help">Сообщения сохраняются как комментарии к публичной теме GitHub через сервис Utterances. Чтобы написать комментарий, потребуется войти в GitHub. Не публикуй личные данные.</p></div></section>
+<section class="section" id="catalog"><div class="section-head"><div><div class="eyebrow">Космическая энциклопедия</div><h2>Каталог объектов</h2><div class="muted">28 объектов для исследования</div></div><div class="controls"><input class="search" id="search" placeholder="Найти объект..."><select class="search" id="category"><option value="all">Все категории</option><option>Планеты</option><option>Карликовые планеты</option><option>Спутники</option><option>Экзопланеты</option><option>Звёзды</option><option>Галактики</option><option>Явления</option><option>Организации</option></select></div></div><div class="grid" id="objectGrid"></div></section>
 </main><footer>SPACEBOOK · Исследуй. Узнавай. Удивляйся. <br><span style="font-size:12px">Космос бесконечен — и знания тоже.</span></footer>
-<div class="modal" id="detailModal"><div class="modal-box glass"><div class="modal-top"><div><div class="eyebrow" id="detailCategory"></div><h2 id="detailTitle" style="margin:5px 0"></h2></div><button class="close" id="detailClose">✕</button></div><img class="detail-img" id="detailImage" alt="Космический объект"><div class="detail-audio-row"><button class="sound-btn" id="objectSoundBtn" type="button">🔊 Послушать объект</button><span class="sound-note" id="soundNote">Научная звуковая визуализация, не запись звука из космоса.</span></div><div id="fictionalNotice"></div><div class="tabs" id="detailTabs"></div><div class="tab-content" id="detailText"></div></div></div>
+<div class="modal" id="detailModal"><div class="modal-box glass"><div class="modal-top"><div><div class="eyebrow" id="detailCategory"></div><h2 id="detailTitle" style="margin:5px 0"></h2></div><button class="close" id="detailClose">✕</button></div><img class="detail-img" id="detailImage" alt="Космический объект"><div class="tabs" id="detailTabs"></div><div class="tab-content" id="detailText"></div></div></div>
 <div class="modal quiz-modal" id="quizModal"><div class="quiz-box glass"><div class="modal-top"><div><div class="eyebrow">SPACEBOOK / ACADEMY</div><h2 style="margin:6px 0">Космическая викторина</h2><div class="muted" style="font-size:13px">Проверь знания об объектах Вселенной и зарабатывай очки.</div></div><button class="close" id="quizClose">✕</button></div><section id="quizHome"><div class="quiz-rank-preview" style="margin-top:18px"><b>Твой результат:</b> <span class="quiz-score" id="quizTotalScore">0 очков</span><br><span class="muted" id="quizCurrentRank">Ученик астронома</span></div><h3 style="margin:22px 0 8px">Выбери сложность</h3><div class="quiz-levels"><button class="quiz-level" data-difficulty="easy"><strong>🪐 Лёгкая</strong><small>10 вопросов · 3 очка</small></button><button class="quiz-level" data-difficulty="medium"><strong>🌌 Средняя</strong><small>10 вопросов · 5 очков</small></button><button class="quiz-level" data-difficulty="hard"><strong>✨ Сложная</strong><small>10 вопросов · 10 очков</small></button></div><p class="muted" style="font-size:12px">Очки за правильные ответы суммируются. Твой уровень и прогресс сохраняются на этом устройстве.</p></section><section id="quizPlay" class="quiz-hide"><div class="modal-top"><span class="eyebrow" id="quizDifficultyLabel">ЛЁГКАЯ</span><span class="muted" id="quizCounter">Вопрос 1 / 10</span></div><div class="quiz-progress"><span id="quizProgressFill"></span></div><h3 id="quizQuestion" style="font-size:clamp(19px,3vw,25px);line-height:1.35"></h3><div id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback">Выбери один вариант ответа.</div><div class="quiz-actions"><span class="muted" id="quizRunScore">Набрано: 0</span><button class="btn primary" id="quizNext" disabled>Далее →</button></div></section><section id="quizResult" class="quiz-hide"><div class="eyebrow">РЕЗУЛЬТАТ МИССИИ</div><h2 id="quizResultTitle">Отличная работа!</h2><p id="quizResultText" class="muted"></p><div class="quiz-rank-preview"><div>Очки за викторину: <b class="quiz-score" id="quizEarned">0</b></div><div>Всего очков: <b class="quiz-score" id="quizGrandTotal">0</b></div><div>Текущий ранг: <b id="quizRankResult">Ученик астронома</b></div></div><div class="quiz-actions"><button class="btn" id="quizBack">К выбору сложности</button><button class="btn primary" id="quizAgain">Пройти ещё раз</button></div></section></div></div>
 <div class="modal sim-modal" id="simModal"><div class="sim-box glass"><div class="planet-backdrop"><div class="bg-planet bg-saturn" title="Сатурн"></div><div class="bg-planet bg-jupiter" title="Юпитер"></div><div class="bg-planet bg-earth" title="Земля"></div><div class="bg-planet bg-moon" title="Луна"></div></div><canvas id="spaceCanvas"></canvas><div class="sim-ui"><div class="modal-top"><div class="sim-title">SPACEBOOK / STAR FIELD</div><button class="close" id="simClose">✕</button></div><div class="sim-hint">Нажимай на светящиеся звёзды, чтобы открыть информацию</div></div><div class="star-info" id="starInfo"><button class="close" id="starInfoClose" style="float:right;width:30px;height:30px">✕</button><h3 id="starName"></h3><p id="starDescription"></p></div></div></div>
 <script>
@@ -89,12 +108,7 @@ const objects=[
 ["NASA","Организации","Американское космическое агентство, известное научными миссиями, телескопами и исследованием планет.","NASA"],
 ["ESA","Организации","Европейское космическое агентство объединяет страны Европы в космических научных и инженерных проектах.","ESA"],
 ["Роскосмос","Организации","Государственная корпорация, отвечающая за космическую деятельность России.","Roscosmos"],
-["SpaceX","Организации","Частная аэрокосмическая компания, разрабатывающая ракеты и космические корабли.","SpaceX"],
-["Снежария","Новогодние объекты","Снежария — вымышленная ледяная планета у далёкой голубой звезды. Её поверхность покрыта кристаллическими равнинами, а в разреженной атмосфере постоянно кружатся сияющие ледяные частицы.","snowaria",true],
-["Туманность Северного Подарка","Новогодние объекты","Фантастическая туманность, в которой облака светящегося газа образуют огромные дуги и напоминают ленты праздничной упаковки. Внутри неё рождаются молодые звёзды, окружённые пылевыми оболочками.","north gift nebula",true],
-["Морозис","Новогодние объекты","Морозис — придуманный ледяной гигант с бирюзовой атмосферой, мощными струйными течениями и системой тонких колец из замёрзших кристаллов. Его условный год длится 84 земных года.","mrozis",true],
-["Звезда Новогоднего Огня","Новогодние объекты","Вымышленная переменная звезда с золотисто-белым свечением. В легендах SpaceBook её яркость плавно меняется, словно далёкий космический маяк. Это художественный объект, а не реальная звезда из каталога.","new year star",true],
-["Кристаллион","Новогодние объекты","Кристаллион — фантастический спутник Морозиса. Его поверхность состоит из огромных прозрачных ледяных плато и глубоких трещин, подсвеченных голубым сиянием материнской планеты.","crystallion",true]
+["SpaceX","Организации","Частная аэрокосмическая компания, разрабатывающая ракеты и космические корабли.","SpaceX"]
 ];
 const extras=[
 ["Обзор","Этот объект — часть огромной и динамичной космической системы. Его свойства помогают учёным лучше понимать происхождение и развитие миров вокруг нас.\n\nНаблюдения с Земли и космических аппаратов постепенно раскрывают детали его строения, состава и истории."],
@@ -102,13 +116,6 @@ const extras=[
 ["Исследования","Учёные изучают объект с помощью телескопов, спектроскопии, компьютерного моделирования и автоматических космических аппаратов, если они доступны.\n\nКаждое новое наблюдение уточняет прежние представления и помогает формулировать следующие вопросы для науки."],
 ["Интересный факт","Космос полон удивительных масштабов: расстояния измеряются миллионами и миллиардами километров, а свет от далёких объектов может идти к нам тысячи или миллионы лет.\n\nИзучая этот объект, мы одновременно узнаём больше о месте Солнечной системы во Вселенной."]
 ];
-const fictionalDetails={
-"Снежария":[["История открытия","Согласно вымышленной хронике SpaceBook, Снежарию впервые заметила автоматическая обсерватория «Полярис-7» во время поиска холодных миров. Сначала объект приняли за тусклую голубую звезду, но повторные наблюдения показали слабое отражение света и признаки атмосферы. Важно: это художественная история, Снежария не существует в реальной астрономии."],["Поверхность и климат","Планета покрыта ледяными равнинами, хребтами из водяного льда и глубокими впадинами. В атмосфере, по легенде, есть кристаллические облака, которые рассеивают свет голубой звезды. Условная температура поверхности — около −210 °C. Все числа являются частью вымышленного мира."],["Орбита и система","В нашей вымышленной модели Снежария обращается вокруг холодной голубовато-белой звезды на далёкой орбите. У неё два маленьких спутника — Искорка и Полуночный Лёд. Их орбиты создают красивые затмения, заметные с поверхности планеты."],["Интересные факты","• Снежария имеет полярные сияния цвета лаванды.\n• Её условные сутки длятся 31 час.\n• В верхних слоях атмосферы сверкают ледяные кристаллы.\n• Объект полностью вымышлен и создан для праздничной коллекции SpaceBook."]],
-"Туманность Северного Подарка":[["Происхождение","По легенде SpaceBook, туманность возникла из облака газа и пыли, оставшегося после нескольких поколений звёзд. Свет молодых звёзд заставляет газ светиться розовыми, бирюзовыми и золотистыми оттенками. Название и сама туманность вымышлены."],["Строение","В центре располагается яркая область звездообразования, окружённая широкими дугами пыли. Тёмные полосы — плотные облака, закрывающие свет фоновых звёзд. Внешние края образуют вытянутые волокна, похожие на праздничные ленты."],["Условные характеристики","Размер в художественной модели — около 90 световых лет. Основные компоненты — водород, гелий и межзвёздная пыль. Внутри предполагаются молодые звёздные скопления. Эти характеристики придуманы для вселенной SpaceBook."],["Интересные факты","• Цветные дуги называют «ленточными рукавами».\n• В центре находится условное скопление Северный Фонарь.\n• Туманность лучше всего видна в праздничной коллекции SpaceBook.\n• В реальном космосе такого объекта нет."]],
-"Морозис":[["Открытие в легенде","Морозис был добавлен в вымышленный каталог SpaceBook после экспедиции автоматического зонда «Снежный странник». Зонд якобы обнаружил необычное сочетание голубых облаков и тонких колец. Это часть художественного сюжета."],["Атмосфера","В фантастической модели атмосфера состоит из водорода, гелия и условных следовых примесей метана, придающих планете бирюзовый оттенок. В верхних слоях бушуют долгоживущие штормы, а у полюсов возникают сияющие овалы."],["Кольца и спутники","Кольца Морозиса состоят из ледяных частиц разных размеров. У планеты есть три вымышленных спутника: Кристаллион, Вьюга и Снежок. Их движение создаёт сложные узоры колец и периодические затмения."],["Интересные факты","• Условная продолжительность суток — 19 часов.\n• В атмосфере есть гигантский шторм «Белая роза».\n• Кольца имеют голубоватый блеск.\n• Морозис — полностью вымышленная планета."]],
-"Звезда Новогоднего Огня":[["Легенда","Эта вымышленная звезда считается маяком праздничной системы SpaceBook. Её свет описывают как мягкое золотое сияние, заметное даже сквозь пылевые облака. Реального астрономического объекта с таким названием нет."],["Физический образ","В художественной модели это звезда среднего размера с бело-золотой фотосферой и яркими вспышками. Её условная светимость меняется плавно, создавая эффект мерцания. Все свойства придуманы."],["Планетная система","Вокруг звезды обращаются Снежария и несколько небольших ледяных тел. Внешний пояс условно заполнен кометами, которые оставляют длинные пылевые следы."],["Интересные факты","• Цвет свечения — золотисто-белый.\n• Её символ — сияющая снежинка.\n• Вымышленный цикл яркости длится 12 дней.\n• Звезда существует только в праздничной истории SpaceBook."]],
-"Кристаллион":[["История","Кристаллион — вымышленный спутник газового гиганта Морозиса. В легенде SpaceBook его обнаружили по периодическим изменениям яркости планеты, когда спутник проходил перед диском Морозиса."],["Ландшафт","Поверхность образуют прозрачные ледяные плато, глубокие разломы и высокие кристаллические пики. Под тонкой коркой в фантастической модели скрывается солёный океан, согреваемый приливными силами."],["Орбита","Кристаллион совершает оборот вокруг Морозиса за условные 4,6 земных суток. Из-за приливного воздействия в ледяной коре появляются длинные трещины, подсвеченные голубым свечением."],["Интересные факты","• На небе Кристаллиона Морозис выглядит огромным бирюзовым диском.\n• У спутника есть два небольших ледяных соседа.\n• Поверхность отражает свет, словно стекло.\n• Кристаллион полностью вымышлен."]]
-};
 const grid=document.getElementById('objectGrid');
 
 const imageCache=new Map();
@@ -178,52 +185,31 @@ function loadObjectImage(img,o){
   if(img.isConnected){img.src=src;img.alt=key+' — изображение из '+(isOrg?'Wikimedia Commons / NASA':'архива NASA')}
  })();
 }
-function fictionalImage(name){
- const palettes={"Снежария":["#b9f4ff","#397bb9","#101b4b"],"Туманность Северного Подарка":["#ffd5ef","#8c58bd","#152052"],"Морозис":["#c6fff7","#4c9fb4","#101b3b"],"Звезда Новогоднего Огня":["#fff2a8","#df8a3c","#32164c"],"Кристаллион":["#e1ffff","#4a9ed1","#101d49"]};
- const c=palettes[name]||["#d9f5ff","#6275c7","#10152f"];
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680"><defs><radialGradient id="bg"><stop stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient><radialGradient id="planet"><stop stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="#11152e"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="20"/></filter></defs><rect width="100%" height="100%" fill="url(#bg)"/><g fill="#fff" opacity=".8">${Array.from({length:75},(_,i)=>`<circle cx="${(i*137)%1200}" cy="${(i*79)%680}" r="${i%5===0?2.5:1.3}"/>`).join('')}</g><circle cx="600" cy="340" r="190" fill="${c[0]}" opacity=".22" filter="url(#glow)"/><circle cx="600" cy="340" r="155" fill="url(#planet)"/><ellipse cx="600" cy="340" rx="260" ry="65" fill="none" stroke="${c[0]}" stroke-width="18" opacity=".75" transform="rotate(-17 600 340)"/><text x="600" y="610" fill="#fff" font-family="Arial" font-size="42" text-anchor="middle">${name.replace(/[&<>"]/g,'')}</text></svg>`;
- return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-}
 function render(){
  const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('category').value;
- grid.innerHTML='';let visible=0;
+ grid.innerHTML='';
  objects.forEach((o,i)=>{
   if((cat==='all'||o[1]===cat)&&(!q||(o[0]+' '+o[2]).toLowerCase().includes(q))){
    const card=document.createElement('article');card.className='object glass';
-   const img=document.createElement('img');img.loading='lazy';img.alt=o[0];img.src=o[4]?fictionalImage(o[0]):fallbackImage(o[0]);
+   const img=document.createElement('img');img.loading='lazy';img.alt=o[0];img.src=fallbackImage(o[0]);
    const body=document.createElement('div');body.className='object-body';
    const tag=document.createElement('span');tag.className='tag';tag.textContent=o[1];
    const title=document.createElement('h3');title.textContent=o[0];
    const desc=document.createElement('p');desc.textContent=o[2];
    body.append(tag,title,desc);card.append(img,body);
-   if(!o[4])loadObjectImage(img,o);
-   card.onclick=()=>openDetail(i);grid.appendChild(card);visible++;
+   loadObjectImage(img,o);
+   card.onclick=()=>openDetail(i);grid.appendChild(card);
   }
  });
- document.getElementById('catalogCount').textContent=visible+' объектов для исследования';
 }
-let currentObject=null,activeAudio=[],activeAudioContext=null;
-function stopObjectSound(){activeAudio.forEach(node=>{try{node.stop?.();node.disconnect?.()}catch(e){}});activeAudio=[];if(activeAudioContext){activeAudioContext.close().catch(()=>{});activeAudioContext=null;}const b=document.getElementById('objectSoundBtn');if(b){b.classList.remove('playing');b.textContent='🔊 Послушать объект'}}
-function playObjectSound(o){
- stopObjectSound();const AC=window.AudioContext||window.webkitAudioContext;if(!AC){document.getElementById('soundNote').textContent='Браузер не поддерживает Web Audio.';return}
- const ac=new AC();activeAudioContext=ac;ac.resume();const now=ac.currentTime;const name=o[0];let hash=0;for(let i=0;i<name.length;i++)hash=(hash*31+name.charCodeAt(i))>>>0;
- const base=55+(hash%95),type=o[1];const master=ac.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.12,now+1.1);master.gain.setValueAtTime(.12,now+6.2);master.gain.exponentialRampToValueAtTime(.0001,now+8);master.connect(ac.destination);
- const count=type==='Звёзды'||type==='Явления'?3:2;
- for(let k=0;k<count;k++){const osc=ac.createOscillator(),gain=ac.createGain(),filter=ac.createBiquadFilter();osc.type=k===0?'sine':(k===1?'triangle':'sawtooth');osc.frequency.setValueAtTime(base*(k+1),now);osc.frequency.linearRampToValueAtTime(base*(k+1)*(1.02+(hash%9)/100),now+7.5);gain.gain.value=k===0?.55:(k===1?.22:.07);filter.type='lowpass';filter.frequency.value=type==='Планеты'?520:900;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+8.1);activeAudio.push(osc,gain,filter)}
- document.getElementById('objectSoundBtn').classList.add('playing');document.getElementById('objectSoundBtn').textContent='⏹ Остановить звук';document.getElementById('soundNote').textContent='Синтезированная звуковая интерпретация: 8 секунд.';
- setTimeout(()=>{if(document.getElementById('objectSoundBtn').classList.contains('playing'))stopObjectSound()},8200);
-}
-document.getElementById('objectSoundBtn').onclick=()=>{if(document.getElementById('objectSoundBtn').classList.contains('playing'))stopObjectSound();else if(currentObject)playObjectSound(currentObject)};
 function openDetail(i){
- const o=objects[i];currentObject=o;stopObjectSound();document.getElementById('soundNote').textContent='Научная звуковая визуализация, не запись звука из космоса.';
- document.getElementById('detailCategory').textContent=o[1];document.getElementById('detailTitle').textContent=o[0];
- const detailImg=document.getElementById('detailImage');detailImg.src=o[4]?fictionalImage(o[0]):fallbackImage(o[0]);detailImg.alt=o[0];if(!o[4])loadObjectImage(detailImg,o);
- const notice=document.getElementById('fictionalNotice');notice.innerHTML=o[4]?'<div class="fictional-label">🎄 Вымышленный объект · праздничная коллекция</div>':'';
- const tabs=document.getElementById('detailTabs');tabs.innerHTML='';const sections=o[4]?fictionalDetails[o[0]]:extras;
- sections.forEach((e,j)=>{const b=document.createElement('button');b.className='tab'+(!j?' active':'');b.textContent=e[0];b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('detailText').textContent=o[4]?e[1]:(j===0?o[2]+'\n\n'+e[1]:e[1])};tabs.appendChild(b)});
- document.getElementById('detailText').textContent=o[4]?sections[0][1]:o[2]+'\n\n'+extras[0][1];document.getElementById('detailModal').classList.add('show');
+ const o=objects[i];document.getElementById('detailCategory').textContent=o[1];document.getElementById('detailTitle').textContent=o[0];
+ const detailImg=document.getElementById('detailImage');detailImg.src=fallbackImage(o[0]);detailImg.alt=o[0];loadObjectImage(detailImg,o);
+ const tabs=document.getElementById('detailTabs');tabs.innerHTML='';
+ extras.forEach((e,j)=>{const b=document.createElement('button');b.className='tab'+(!j?' active':'');b.textContent=e[0];b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('detailText').textContent=j===0?o[2]+'\n\n'+e[1]:e[1]};tabs.appendChild(b)});
+ document.getElementById('detailText').textContent=o[2]+'\n\n'+extras[0][1];document.getElementById('detailModal').classList.add('show');
 }
-document.getElementById('search').addEventListener('input',render);document.getElementById('category').addEventListener('change',render);document.getElementById('detailClose').onclick=()=>{stopObjectSound();document.getElementById('detailModal').classList.remove('show')};document.getElementById('detailModal').onclick=e=>{if(e.target.id==='detailModal'){stopObjectSound();e.currentTarget.classList.remove('show')}};
+document.getElementById('search').addEventListener('input',render);document.getElementById('category').addEventListener('change',render);document.getElementById('detailClose').onclick=()=>document.getElementById('detailModal').classList.remove('show');document.getElementById('detailModal').onclick=e=>{if(e.target.id==='detailModal')e.currentTarget.classList.remove('show')};
 const sim=document.getElementById('simModal'),canvas=document.getElementById('spaceCanvas'),ctx=canvas.getContext('2d');let stars=[],raf=0;
 const starData=[['Сириус','Ярчайшая звезда ночного неба. Сириус — двойная звёздная система в созвездии Большого Пса.','#8fd8ff'],['Вега','Одна из ярчайших звёзд северного неба, расположенная в созвездии Лиры.','#b8caff'],['Бетельгейзе','Красный сверхгигант в Орионе. Его яркость меняется со временем.','#ff8a62'],['Полярная','Звезда рядом с северным небесным полюсом, удобный ориентир для навигации.','#fff0b0'],['Ригель','Голубой сверхгигант в созвездии Ориона, одна из самых ярких звёзд этого созвездия.','#8bbdff'],['Процион','Яркая звезда Малого Пса, входящая в зимний звёздный треугольник.','#fff2d6'],['Альтаир','Яркая быстро вращающаяся звезда в созвездии Орла.','#e8f4ff'],['Капелла','Мощная звёздная система в созвездии Возничего.','#ffd27b']];
 function resize(){const r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:145},(_,i)=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*1.8+.4,v:Math.random()*.42+.08,a:Math.random()*.7+.25,phase:Math.random()*6.28,info:i<starData.length?i:(i%11===0?Math.floor(Math.random()*starData.length):-1)}))}
@@ -301,6 +287,37 @@ function answerQuestion(choice){if(answered)return;answered=true;const q=activeQ
 document.getElementById('quizNext').onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;showQuestion()}else finishQuiz()};
 function finishQuiz(){document.getElementById('quizProgressFill').style.width='100%';document.getElementById('quizEarned').textContent='+'+runPoints+' очков';document.getElementById('quizGrandTotal').textContent=totalPoints+' очков';const correct=runPoints/({easy:3,medium:5,hard:10}[activeDifficulty]);document.getElementById('quizResultTitle').textContent=correct>=8?'Блестящий результат!':correct>=5?'Отличная работа!':'Миссия завершена!';document.getElementById('quizResultText').textContent=`Правильных ответов: ${correct} из 10. Ты заработал(а) ${runPoints} очков. Продолжай исследовать Вселенную!`;updateRank();showQuizSection(quizResult)}
 document.getElementById('quizBack').onclick=()=>{showQuizSection(quizHome);updateRank()};document.getElementById('quizAgain').onclick=()=>startQuiz(activeDifficulty);updateRank();
+
+// New Year background: decorated trees drift through the star field.
+(function initNewYear(){
+  const sky=document.getElementById('holidaySky');
+  if(sky){
+    const count=window.matchMedia('(max-width:600px)').matches?7:12;
+    for(let i=0;i<count;i++){
+      const tree=document.createElement('span');
+      tree.className='holiday-tree';tree.textContent=['🎄','🎄✨','🎄⭐'][i%3];
+      tree.style.setProperty('--left',(Math.random()*96)+'%');
+      tree.style.setProperty('--size',(18+Math.random()*17)+'px');
+      tree.style.setProperty('--duration',(15+Math.random()*17)+'s');
+      tree.style.setProperty('--delay',(-Math.random()*28)+'s');
+      tree.style.setProperty('--drift',(-70+Math.random()*140)+'px');
+      sky.appendChild(tree);
+    }
+  }
+  const toggle=document.getElementById('holidayMusic');
+  const player=document.getElementById('holidayPlayer');
+  const video=document.getElementById('holidayVideo');
+  let playing=false;
+  toggle.addEventListener('click',()=>{
+    playing=!playing;
+    if(playing){
+      video.src='https://www.youtube-nocookie.com/embed/E8gmARGvPlI?autoplay=1&rel=0';
+      player.classList.add('show');toggle.textContent='⏸ Выключить музыку';toggle.setAttribute('aria-expanded','true');
+    }else{
+      video.src='about:blank';player.classList.remove('show');toggle.textContent='🎵 Last Christmas';toggle.setAttribute('aria-expanded','false');
+    }
+  });
+})();
 
 render();
 </script>
